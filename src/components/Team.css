@@ -1,0 +1,107 @@
+.team-section {
+  padding: 96px 0;
+  background: var(--bg-color);
+  border-top: 1px solid var(--border-color);
+}
+
+.team-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 56px;
+}
+
+.team-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(122, 47, 232, 0.12);
+  color: var(--primary);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.team-subtitle {
+  color: var(--text-secondary);
+  margin-top: 12px;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 28px;
+}
+
+.team-card {
+  position: relative;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+}
+
+.team-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(122, 47, 232, 0.12), transparent 40%),
+    radial-gradient(circle at 80% 0%, rgba(91, 140, 255, 0.12), transparent 35%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.team-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--primary);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.1);
+}
+
+.team-card:hover::before {
+  opacity: 1;
+}
+
+.team-avatar-halo {
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 30% 30%, rgba(122, 47, 232, 0.22), transparent 60%),
+    radial-gradient(circle at 70% 70%, rgba(91, 140, 255, 0.18), transparent 60%);
+}
+
+.team-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--surface-color);
+  background: var(--bg-color);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+.team-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(1.02);
+}
+
+.team-card h3 {
+  margin: 12px 0 6px;
+  font-size: 1.05rem;
+}
+
+.team-role {
+  margin: 0;
+  color: var(--text-secondary);
+  font-weight: 600;
+}

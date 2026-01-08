@@ -1,0 +1,69 @@
+import React, { useState } from 'react';
+import { Download, Monitor } from 'lucide-react'; // Using Ban icon for restricted
+
+export default function DownloadSection() {
+    const [activeTab, setActiveTab] = useState('windows');
+
+    const downloads = {
+        windows: {
+            url: "#",
+            size: "145 MB",
+            version: "1.0.0 (64-bit)",
+            instructions: "Recommended for Windows 10/11",
+            enabled: true
+        }
+    };
+
+    return (
+        <section id="download" style={{ padding: '80px 0', backgroundColor: 'var(--bg-color)' }}>
+            <div className="container">
+                <h2 style={{ fontSize: '2.5rem', marginBottom: '48px', textAlign: 'center' }}>Download Cyber Owl</h2>
+
+                <div style={{
+                    maxWidth: '1000px',
+                    margin: '0 auto',
+                    backgroundColor: 'var(--surface-color)',
+                    borderRadius: '16px',
+                    border: '1px solid var(--border-color)',
+                    overflow: 'hidden',
+                    display: 'grid',
+                    gridTemplateColumns: '300px 1fr'
+                }}>
+
+                    {/* Sidebar Tabs */}
+                    <div style={{ borderRight: '1px solid var(--border-color)', backgroundColor: 'rgba(0,0,0,0.02)' }}>
+                        <button
+                            onClick={() => setActiveTab('windows')}
+                            style={{
+                                width: '100%', padding: '24px', textAlign: 'left', border: 'none', background: activeTab === 'windows' ? 'var(--bg-color)' : 'transparent',
+                                borderLeft: activeTab === 'windows' ? '4px solid var(--primary)' : '4px solid transparent',
+                                cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '12px', fontSize: '1.1rem', fontWeight: activeTab === 'windows' ? '600' : '400',
+                                color: 'var(--text-color)'
+                            }}
+                        >
+                            <Monitor size={20} /> Windows
+                        </button>
+                    </div>
+
+                    {/* Content */}
+                    <div style={{ padding: '48px' }}>
+                        <h3 style={{ fontSize: '2rem', marginBottom: '8px' }}>
+                            Download for Windows
+                        </h3>
+
+                        <p style={{ color: 'var(--text-secondary)', marginBottom: '32px' }}>{downloads.windows.version} • {downloads.windows.size}</p>
+                        <button className="btn btn-primary" style={{ width: '100%', height: '64px', fontSize: '1.2rem', marginBottom: '16px' }}>
+                            <Download size={24} /> Download Windows Installer
+                        </button>
+
+                        <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+                            {downloads.windows.instructions}<br />
+                            By downloading, you agree to the Terms and Conditions.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    );
+}

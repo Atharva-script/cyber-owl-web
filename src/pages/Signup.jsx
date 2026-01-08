@@ -1,0 +1,153 @@
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { ArrowLeft, Mail, Lock, User, Loader2 } from 'lucide-react';
+import { motion } from 'framer-motion';
+
+export default function Signup() {
+    const [name, setName] = useState('');
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
+    const { signup } = useAuth();
+    const navigate = useNavigate();
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setIsSubmitting(true);
+        // Simulate signup
+        await signup(name, email, password);
+        setIsSubmitting(false);
+        navigate('/');
+    };
+
+    return (
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', minHeight: 'calc(100vh - 64px)' }}>
+            {/* Right Side - Form (Swapped for variety if desired, but keeping consistent is better) */}
+            <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '48px',
+                background: 'var(--bg-color)'
+            }}>
+                <div style={{ width: '100%', maxWidth: '420px' }}>
+                    <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-secondary)', marginBottom: '32px', fontSize: '0.9rem' }}>
+                        <ArrowLeft size={16} /> Back to Home
+                    </Link>
+
+                    <h2 style={{ fontSize: '2rem', marginBottom: '8px' }}>Create an account</h2>
+                    <p style={{ color: 'var(--text-secondary)', marginBottom: '32px' }}>Start your journey with Cyber Owl.</p>
+
+                    <form onSubmit={handleSubmit}>
+                        <div style={{ marginBottom: '20px' }}>
+                            <label style={{ display: 'block', marginBottom: '8px', fontSize: '0.9rem', fontWeight: 500 }}>Full Name</label>
+                            <div style={{ position: 'relative' }}>
+                                <User size={20} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }} />
+                                <input
+                                    type="text"
+                                    value={name}
+                                    onChange={(e) => setName(e.target.value)}
+                                    placeholder="John Doe"
+                                    style={{
+                                        width: '100%', padding: '12px 12px 12px 40px', borderRadius: '8px',
+                                        border: '1px solid var(--border-color)', background: 'var(--surface-color)', color: 'var(--text-color)',
+                                        fontSize: '1rem'
+                                    }}
+                                    required
+                                />
+                            </div>
+                        </div>
+
+                        <div style={{ marginBottom: '20px' }}>
+                            <label style={{ display: 'block', marginBottom: '8px', fontSize: '0.9rem', fontWeight: 500 }}>Email Address</label>
+                            <div style={{ position: 'relative' }}>
+                                <Mail size={20} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }} />
+                                <input
+                                    type="email"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    placeholder="name@example.com"
+                                    style={{
+                                        width: '100%', padding: '12px 12px 12px 40px', borderRadius: '8px',
+                                        border: '1px solid var(--border-color)', background: 'var(--surface-color)', color: 'var(--text-color)',
+                                        fontSize: '1rem'
+                                    }}
+                                    required
+                                />
+                            </div>
+                        </div>
+
+                        <div style={{ marginBottom: '24px' }}>
+                            <label style={{ display: 'block', marginBottom: '8px', fontSize: '0.9rem', fontWeight: 500 }}>Password</label>
+                            <div style={{ position: 'relative' }}>
+                                <Lock size={20} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }} />
+                                <input
+                                    type="password"
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    placeholder="Create a password"
+                                    style={{
+                                        width: '100%', padding: '12px 12px 12px 40px', borderRadius: '8px',
+                                        border: '1px solid var(--border-color)', background: 'var(--surface-color)', color: 'var(--text-color)',
+                                        fontSize: '1rem'
+                                    }}
+                                    required
+                                />
+                            </div>
+                        </div>
+
+                        <button
+                            type="submit"
+                            className="btn btn-primary"
+                            style={{ width: '100%', height: '48px', fontSize: '1rem', display: 'flex', justifyContent: 'center', gap: '8px' }}
+                            disabled={isSubmitting}
+                        >
+                            {isSubmitting ? <Loader2 className="animate-spin" /> : 'Create Account'}
+                        </button>
+                    </form>
+
+                    <div style={{ marginTop: '24px', textAlign: 'center' }}>
+                        <span style={{ color: 'var(--text-secondary)' }}>Already have an account? </span>
+                        <Link to="/login" style={{ color: 'var(--primary)', fontWeight: 500 }}>Log in</Link>
+                    </div>
+                </div>
+            </div>
+
+            {/* Left Side - Image/Brand */}
+            <div style={{
+                background: 'linear-gradient(135deg, #00b09b 0%, #96c93d 100%)',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+                alignItems: 'center',
+                padding: '60px',
+                color: 'white',
+                position: 'relative',
+                overflow: 'hidden'
+            }}>
+                <div style={{
+                    position: 'absolute',
+                    top: 0, left: 0, right: 0, bottom: 0,
+                    background: 'url(/assets/dashboard.png) center/cover',
+                    opacity: 0.1,
+                    mixBlendMode: 'overlay'
+                }}></div>
+
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8 }}
+                    style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}
+                >
+                    <img src="/assets/logo.png" alt="Logo" style={{ width: '120px', borderRadius: '12px', marginBottom: '24px', background: 'rgba(255,255,255,0.2)', padding: '20px', backdropFilter: 'blur(10px)' }} />
+                    <h1 style={{ fontSize: '3rem', marginBottom: '16px' }}>Join the Guard</h1>
+                    <p style={{ fontSize: '1.2rem', opacity: 0.9, maxWidth: '400px' }}>
+                        Be part of the initiative to create a safer digital environment for the next generation.
+                    </p>
+                </motion.div>
+            </div>
+        </div>
+    );
+}

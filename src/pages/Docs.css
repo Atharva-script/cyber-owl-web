@@ -1,0 +1,92 @@
+.docs-container {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+    min-height: calc(100vh - var(--nav-height));
+    position: relative;
+}
+
+.docs-sidebar {
+    width: var(--sidebar-width);
+    position: sticky;
+    top: var(--nav-height);
+    height: calc(100vh - var(--nav-height));
+    overflow-y: auto;
+    border-right: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    padding: 24px;
+}
+
+.docs-content {
+    flex: 1;
+    padding: 48px;
+    max-width: 900px;
+}
+
+.docs-nav-item {
+    display: block;
+    padding: 8px 12px;
+    color: var(--text-secondary);
+    border-radius: 4px;
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.docs-nav-item:hover {
+    background-color: var(--surface-color);
+    color: var(--text-color);
+}
+
+.docs-nav-item.active {
+    background-color: rgba(61, 220, 132, 0.1);
+    color: var(--primary-hover);
+    font-weight: 500;
+}
+
+.docs-section {
+    margin-bottom: 64px;
+    scroll-margin-top: 100px;
+}
+
+.docs-h1 {
+    font-size: 2.5rem;
+    margin-bottom: 24px;
+}
+
+.docs-h2 {
+    font-size: 1.75rem;
+    margin: 40px 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.docs-p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 16px;
+    font-size: 1.05rem;
+}
+
+.code-block {
+    background-color: #282c34;
+    color: #abb2bf;
+    padding: 20px;
+    border-radius: 8px;
+    font-family: 'Fira Code', monospace;
+    overflow-x: auto;
+    margin: 24px 0;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+    .docs-sidebar {
+        display: none;
+        /* In real app, make it a drawer */
+    }
+
+    .docs-content {
+        padding: 24px;
+    }
+}
