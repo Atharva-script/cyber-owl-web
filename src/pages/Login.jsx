@@ -32,13 +32,13 @@ export default function Login() {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', minHeight: 'calc(100vh - 64px)' }}>
             {/* Left Side - Image/Brand */}
             <div style={{
-                background: 'linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)',
+                background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 75%, var(--bg-color) 25%) 0%, color-mix(in srgb, var(--secondary) 75%, var(--bg-color) 25%) 100%)',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'center',
                 alignItems: 'center',
                 padding: '60px',
-                color: 'white',
+                color: 'var(--bg-color)',
                 position: 'relative',
                 overflow: 'hidden'
             }}>
@@ -56,7 +56,7 @@ export default function Login() {
                     transition={{ duration: 0.8 }}
                     style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}
                 >
-                    <img src="/assets/logo_full.jpg" alt="Logo" style={{ width: '120px', borderRadius: '50%', marginBottom: '24px', boxShadow: '0 8px 32px rgba(0,0,0,0.3)' }} />
+                    <img src="/assets/logo_full.jpg" alt="Logo" style={{ width: '120px', borderRadius: '50%', marginBottom: '24px', boxShadow: '0 8px 32px color-mix(in srgb, var(--text-color) 35%, transparent)' }} />
                     <h1 style={{ fontSize: '3rem', marginBottom: '16px' }}>Welcome Back</h1>
                     <p style={{ fontSize: '1.2rem', opacity: 0.9, maxWidth: '400px' }}>
                         Securely access your dashboard and monitor real-time threat detection metrics.

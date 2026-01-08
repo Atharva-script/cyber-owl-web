@@ -117,13 +117,13 @@ export default function Signup() {
 
             {/* Left Side - Image/Brand */}
             <div style={{
-                background: 'linear-gradient(135deg, #00b09b 0%, #96c93d 100%)',
+                background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 75%, var(--bg-color) 25%) 0%, color-mix(in srgb, var(--secondary) 75%, var(--bg-color) 25%) 100%)',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'center',
                 alignItems: 'center',
                 padding: '60px',
-                color: 'white',
+                color: 'var(--bg-color)',
                 position: 'relative',
                 overflow: 'hidden'
             }}>
@@ -141,7 +141,21 @@ export default function Signup() {
                     transition={{ duration: 0.8 }}
                     style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}
                 >
-                    <img src="/assets/logo.png" alt="Logo" style={{ width: '120px', borderRadius: '12px', marginBottom: '24px', background: 'rgba(255,255,255,0.2)', padding: '20px', backdropFilter: 'blur(10px)' }} />
+                    <img
+                        src="/assets/WhatsApp%20Image%202026-01-07%20at%2011.41.30%20PM.jpeg"
+                        alt="Logo"
+                        style={{
+                            width: '140px',
+                            height: '140px',
+                            borderRadius: '50%',
+                            marginBottom: '24px',
+                            background: 'color-mix(in srgb, var(--bg-color) 22%, transparent)',
+                            border: '1px solid color-mix(in srgb, var(--bg-color) 35%, transparent)',
+                            boxShadow: '0 12px 28px color-mix(in srgb, var(--text-color) 25%, transparent)',
+                            objectFit: 'cover',
+                            backdropFilter: 'blur(10px)'
+                        }}
+                    />
                     <h1 style={{ fontSize: '3rem', marginBottom: '16px' }}>Join the Guard</h1>
                     <p style={{ fontSize: '1.2rem', opacity: 0.9, maxWidth: '400px' }}>
                         Be part of the initiative to create a safer digital environment for the next generation.
