@@ -1,17 +1,19 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { ArrowLeft, Mail, Lock, Loader2 } from 'lucide-react';
+import { ArrowLeft, Mail, Lock, Loader2, Eye, EyeOff } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function Login() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const { login } = useAuth();
     const navigate = useNavigate();
+    const location = useLocation();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -20,7 +22,8 @@ export default function Login() {
 
         try {
             await login(email, password);
-            navigate('/');
+            const redirectTo = location.state?.redirectTo;
+            navigate(redirectTo || '/');
         } catch (err) {
             setError('Invalid email or password');
         } finally {
@@ -114,17 +117,42 @@ export default function Login() {
                             <div style={{ position: 'relative' }}>
                                 <Lock size={20} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }} />
                                 <input
-                                    type="password"
+                                    type={showPassword ? 'text' : 'password'}
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
                                     placeholder="••••••••"
                                     style={{
-                                        width: '100%', padding: '12px 12px 12px 40px', borderRadius: '8px',
+                                        width: '100%', padding: '12px 44px 12px 40px', borderRadius: '8px',
                                         border: '1px solid var(--border-color)', background: 'var(--surface-color)', color: 'var(--text-color)',
                                         fontSize: '1rem'
                                     }}
                                     required
                                 />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPassword((v) => !v)}
+                                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                                    style={{
+                                        position: 'absolute',
+                                        right: '12px',
+                                        top: '50%',
+                                        transform: 'translateY(-50%)',
+                                        width: '32px',
+                                        height: '32px',
+                                        padding: 0,
+                                        border: 'none',
+                                        background: 'transparent',
+                                        color: 'var(--text-secondary)',
+                                        outline: 'none',
+                                        boxShadow: 'none',
+                                        cursor: 'pointer',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center'
+                                    }}
+                                >
+                                    {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                                </button>
                             </div>
                         </div>
 

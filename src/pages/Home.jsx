@@ -1,11 +1,19 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import Hero from '../components/Hero';
 import Download from '../components/Download';
 import FeatureShowcase from '../components/FeatureShowcase';
 import { ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 export default function Home() {
+    const location = useLocation();
+
+    useEffect(() => {
+        if (location.hash === '#download-section') {
+            document.getElementById('download-section')?.scrollIntoView({ behavior: 'smooth' });
+        }
+    }, [location.hash]);
+
     return (
         <>
             <Hero />

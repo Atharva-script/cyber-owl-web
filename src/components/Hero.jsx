@@ -1,10 +1,19 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Download, ArrowRight, FileText } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import './Hero.css';
 
 export default function Hero() {
+    const navigate = useNavigate();
+    const { user } = useAuth();
+
     const scrollToDownload = () => {
+        if (!user) {
+            navigate('/login', { state: { redirectTo: '/#download-section' } });
+            return;
+        }
         document.getElementById('download-section')?.scrollIntoView({ behavior: 'smooth' });
     };
 

@@ -1,8 +1,12 @@
 import React, { useState } from 'react';
 import { Download, Monitor } from 'lucide-react'; // Using Ban icon for restricted
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 export default function DownloadSection() {
     const [activeTab, setActiveTab] = useState('windows');
+    const navigate = useNavigate();
+    const { user } = useAuth();
 
     const downloads = {
         windows: {
@@ -11,6 +15,18 @@ export default function DownloadSection() {
             version: "1.0.0 (64-bit)",
             instructions: "Recommended for Windows 10/11",
             enabled: true
+        }
+    };
+
+    const handleDownloadClick = () => {
+        if (!user) {
+            navigate('/login', { state: { redirectTo: '/#download-section' } });
+            return;
+        }
+
+        const url = downloads[activeTab]?.url;
+        if (url && url !== '#') {
+            window.location.href = url;
         }
     };
 
@@ -52,7 +68,11 @@ export default function DownloadSection() {
                         </h3>
 
                         <p style={{ color: 'var(--text-secondary)', marginBottom: '32px' }}>{downloads.windows.version} • {downloads.windows.size}</p>
-                        <button className="btn btn-primary" style={{ width: '100%', height: '64px', fontSize: '1.2rem', marginBottom: '16px' }}>
+                        <button
+                            className="btn btn-primary"
+                            style={{ width: '100%', height: '64px', fontSize: '1.2rem', marginBottom: '16px' }}
+                            onClick={handleDownloadClick}
+                        >
                             <Download size={24} /> Download Windows Installer
                         </button>
 
