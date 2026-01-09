@@ -6,25 +6,6 @@ export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
-    const loadUsers = () => {
-        try {
-            const raw = localStorage.getItem('users');
-            const parsed = raw ? JSON.parse(raw) : [];
-            return Array.isArray(parsed) ? parsed : [];
-        } catch {
-            return [];
-        }
-    };
-
-    const saveUsers = (users) => {
-        localStorage.setItem('users', JSON.stringify(users));
-    };
-
-    const isStrongPassword = (value) => {
-        // Min 8 chars, at least 1 uppercase, 1 lowercase, 1 number, 1 special char
-        return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test(value || '');
-    };
-
     useEffect(() => {
         // Check local storage for existing session
         const storedUser = localStorage.getItem('user');
@@ -35,57 +16,148 @@ export const AuthProvider = ({ children }) => {
     }, []);
 
     const login = async (email, password) => {
-        // Simulate API call
-        return new Promise((resolve, reject) => {
-            setTimeout(() => {
-                const users = loadUsers();
-                const found = users.find((u) => u.email?.toLowerCase() === email?.toLowerCase());
-                if (!found || found.password !== password) {
-                    reject(new Error('Invalid credentials'));
-                    return;
-                }
+        try {
+            const response = await fetch('http://localhost:5000/api/auth/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ email, password }),
+            });
 
-                const userData = { name: found.name, email: found.email, avatar: found.avatar };
-                setUser(userData);
-                localStorage.setItem('user', JSON.stringify(userData));
-                resolve(userData);
-            }, 1000);
-        });
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || 'Login failed');
+            }
+
+            setUser(data);
+            localStorage.setItem('user', JSON.stringify(data));
+            return data;
+        } catch (error) {
+            throw error;
+        }
     };
 
     const signup = async (name, email, password) => {
-        // Simulate API call
-        return new Promise((resolve, reject) => {
-            setTimeout(() => {
-                const users = loadUsers();
-                const normalizedEmail = email?.trim().toLowerCase();
-                if (!normalizedEmail) {
-                    reject(new Error('Email is required'));
-                    return;
-                }
+        try {
+            const response = await fetch('http://localhost:5000/api/auth/signup', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ name, email, password }),
+            });
 
-                if (!isStrongPassword(password)) {
-                    reject(new Error('Password must be at least 8 characters and include 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character.'));
-                    return;
-                }
+            const data = await response.json();
 
-                const exists = users.some((u) => u.email?.toLowerCase() === normalizedEmail);
-                if (exists) {
-                    reject(new Error('Email already registered'));
-                    return;
-                }
+            if (!response.ok) {
+                throw new Error(data.message || 'Signup failed');
+            }
 
-                const avatar = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(name || 'User')}`;
-                const newUser = { name, email: normalizedEmail, password, avatar };
+            // Do NOT set user/localStorage here anymore, as we verify OTP first.
+            return data;
+        } catch (error) {
+            throw error;
+        }
+    };
 
-                saveUsers([...users, newUser]);
+    const verifyOtp = async (email, otp) => {
+        try {
+            const response = await fetch('http://localhost:5000/api/auth/verify-otp', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ email, otp }),
+            });
 
-                const userData = { name: newUser.name, email: newUser.email, avatar: newUser.avatar };
-                setUser(userData);
-                localStorage.setItem('user', JSON.stringify(userData));
-                resolve(userData);
-            }, 1000);
-        });
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || 'OTP verification failed');
+            }
+
+            // Set user and localStorage upon successful OTP verification
+            if (data.token) {
+                setUser(data);
+                localStorage.setItem('user', JSON.stringify(data));
+            }
+            return data;
+        } catch (error) {
+            throw error;
+        }
+    };
+
+
+    const googleLogin = async (credential) => {
+        try {
+            const response = await fetch('http://localhost:5000/api/auth/google', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ credential }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || 'Google login failed');
+            }
+
+            setUser(data);
+            localStorage.setItem('user', JSON.stringify(data));
+            return data;
+        } catch (error) {
+            throw error;
+        }
+    };
+
+    const forgotPassword = async (email) => {
+        try {
+            const response = await fetch('http://localhost:5000/api/auth/forgot-password', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ email }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || 'Forgot password request failed');
+            }
+
+            return data;
+        } catch (error) {
+            throw error;
+        }
+    };
+
+    const resetPassword = async (token, password) => {
+        try {
+            const response = await fetch(`http://localhost:5000/api/auth/reset-password/${token}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ password }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || 'Reset password failed');
+            }
+
+            setUser(data);
+            localStorage.setItem('user', JSON.stringify(data));
+            return data;
+        } catch (error) {
+            throw error;
+        }
     };
 
     const logout = () => {
@@ -94,7 +166,7 @@ export const AuthProvider = ({ children }) => {
     };
 
     return (
-        <AuthContext.Provider value={{ user, login, signup, logout, loading }}>
+        <AuthContext.Provider value={{ user, login, signup, verifyOtp, googleLogin, logout, forgotPassword, resetPassword, loading }}>
             {!loading && children}
         </AuthContext.Provider>
     );

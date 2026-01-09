@@ -23,7 +23,7 @@
 .logo-section {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 0px;
     font-weight: 600;
     font-size: 1.25rem;
     color: var(--text-color);
@@ -31,8 +31,10 @@
 }
 
 .logo-img {
-    height: 44px;
+    height: 100px;
     width: auto;
+    margin-right: -30px;
+    margin-left: -20px;
 }
 
 .nav-links {

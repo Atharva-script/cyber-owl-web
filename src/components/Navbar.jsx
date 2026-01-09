@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { Sun, Moon, Menu, X, User, LogOut } from 'lucide-react';
+import appLogo from '../assets/applogo.svg';
 import './Navbar.css';
 
 export default function Navbar() {
@@ -17,7 +18,7 @@ export default function Navbar() {
         <nav className="navbar">
             <div className="navbar-container">
                 <Link to="/" className="logo-section">
-                    <img src="/assets/logo.png" alt="Cyber Owl Logo" className="logo-img" />
+                    <img src={appLogo} alt="Cyber Owl Logo" className="logo-img" />
                     <span>Cyber Owl</span>
                 </Link>
 
@@ -38,7 +39,13 @@ export default function Navbar() {
                     {user ? (
                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-color)' }}>
-                                <img src={user.avatar} alt="Avatar" style={{ width: '32px', height: '32px', borderRadius: '50%', border: '1px solid var(--border-color)' }} />
+                                {user.avatar ? (
+                                    <img src={user.avatar} alt="Avatar" style={{ width: '32px', height: '32px', borderRadius: '50%', border: '1px solid var(--border-color)' }} />
+                                ) : (
+                                    <div style={{ padding: '6px', background: 'var(--bg-secondary)', borderRadius: '50%' }}>
+                                        <User size={20} />
+                                    </div>
+                                )}
                                 <span className="desktop-only" style={{ fontSize: '0.9rem', fontWeight: 500 }}>{user.name}</span>
                             </div>
                             <button

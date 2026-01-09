@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useGoogleLogin } from '@react-oauth/google';
 import { ArrowLeft, Mail, Lock, Loader2, Eye, EyeOff } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useTransform } from 'framer-motion';
+import appLogo from '../assets/applogo.svg';
 
 export default function Login() {
     const [email, setEmail] = useState('');
@@ -11,9 +13,26 @@ export default function Login() {
     const [error, setError] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const { login } = useAuth();
+    const { login, googleLogin } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
+
+    const x = useMotionValue(0);
+    const y = useMotionValue(0);
+    const rotateX = useTransform(y, [-100, 100], [10, -10]);
+    const rotateY = useTransform(x, [-100, 100], [-10, 10]);
+
+    function handleMouseMove(event) {
+        const rect = event.currentTarget.getBoundingClientRect();
+        const width = rect.width;
+        const height = rect.height;
+        const mouseX = event.clientX - rect.left;
+        const mouseY = event.clientY - rect.top;
+        const xPct = mouseX / width - 0.5;
+        const yPct = mouseY / height - 0.5;
+        x.set(xPct * 20);
+        y.set(yPct * 20);
+    }
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -31,20 +50,61 @@ export default function Login() {
         }
     };
 
+    const handleGoogleLogin = useGoogleLogin({
+        onSuccess: async (tokenResponse) => {
+            try {
+                await googleLogin(tokenResponse.access_token);
+                const redirectTo = location.state?.redirectTo;
+                navigate(redirectTo || '/');
+            } catch (error) {
+                setError('Google login failed');
+            }
+        },
+        onError: () => {
+            setError('Google login failed');
+        }
+    });
+
     return (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', minHeight: 'calc(100vh - 64px)' }}>
             {/* Left Side - Image/Brand */}
-            <div style={{
-                background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 75%, var(--bg-color) 25%) 0%, color-mix(in srgb, var(--secondary) 75%, var(--bg-color) 25%) 100%)',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'center',
-                alignItems: 'center',
-                padding: '60px',
-                color: 'var(--bg-color)',
-                position: 'relative',
-                overflow: 'hidden'
-            }}>
+            <div
+                onMouseMove={handleMouseMove}
+                onMouseLeave={() => { x.set(0); y.set(0); }}
+                style={{
+                    background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 75%, var(--bg-color) 25%) 0%, color-mix(in srgb, var(--secondary) 75%, var(--bg-color) 25%) 100%)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    padding: '60px',
+                    color: 'var(--bg-color)',
+                    position: 'relative',
+                    overflow: 'hidden',
+                    perspective: 1000
+                }}>
+                {/* Animated Background Elements */}
+                <motion.div
+                    animate={{ y: [0, -40, 0], opacity: [0.3, 0.6, 0.3] }}
+                    transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+                    style={{
+                        position: 'absolute', top: '10%', left: '10%',
+                        width: '300px', height: '300px', borderRadius: '50%',
+                        background: 'radial-gradient(circle, var(--primary) 0%, transparent 70%)',
+                        filter: 'blur(60px)', opacity: 0.4, mixBlendMode: 'screen'
+                    }}
+                />
+                <motion.div
+                    animate={{ y: [0, 30, 0], x: [0, -20, 0], opacity: [0.3, 0.5, 0.3] }}
+                    transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                    style={{
+                        position: 'absolute', bottom: '20%', right: '5%',
+                        width: '250px', height: '250px', borderRadius: '50%',
+                        background: 'radial-gradient(circle, var(--secondary) 0%, transparent 70%)',
+                        filter: 'blur(50px)', opacity: 0.4, mixBlendMode: 'screen'
+                    }}
+                />
+
                 <div style={{
                     position: 'absolute',
                     top: 0, left: 0, right: 0, bottom: 0,
@@ -54,16 +114,24 @@ export default function Login() {
                 }}></div>
 
                 <motion.div
+                    style={{ x, y, rotateX, rotateY, zIndex: 1 }}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}
-                    style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}
                 >
-                    <img src="/assets/logo_full.jpg" alt="Logo" style={{ width: '120px', borderRadius: '50%', marginBottom: '24px', boxShadow: '0 8px 32px color-mix(in srgb, var(--text-color) 35%, transparent)' }} />
-                    <h1 style={{ fontSize: '3rem', marginBottom: '16px' }}>Welcome Back</h1>
-                    <p style={{ fontSize: '1.2rem', opacity: 0.9, maxWidth: '400px' }}>
-                        Securely access your dashboard and monitor real-time threat detection metrics.
-                    </p>
+                    <div style={{ textAlign: 'center' }}>
+                        <motion.img
+                            src={appLogo}
+                            alt="Logo"
+                            animate={{ y: [0, -20, 0] }}
+                            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                            style={{ width: '350px', display: 'block', margin: '0 auto -80px auto', filter: 'drop-shadow(0 20px 30px rgba(0,0,0,0.3))' }}
+                        />
+                        <h1 style={{ fontSize: '3rem', marginBottom: '16px' }}>Welcome Back</h1>
+                        <p style={{ fontSize: '1.2rem', opacity: 0.9, maxWidth: '400px', margin: '0 auto' }}>
+                            Securely access your dashboard and monitor real-time threat detection metrics.
+                        </p>
+                    </div>
                 </motion.div>
             </div>
 
@@ -80,7 +148,7 @@ export default function Login() {
                         <ArrowLeft size={16} /> Back to Home
                     </Link>
 
-                    <h2 style={{ fontSize: '2rem', marginBottom: '8px' }}>Sign in</h2>
+                    <h2 style={{ fontSize: '2rem', marginBottom: '8px' }}>Login</h2>
                     <p style={{ color: 'var(--text-secondary)', marginBottom: '32px' }}>Enter your details to access your account.</p>
 
                     {error && (
@@ -112,17 +180,17 @@ export default function Login() {
                         <div style={{ marginBottom: '24px' }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
                                 <label style={{ fontSize: '0.9rem', fontWeight: 500 }}>Password</label>
-                                <a href="#" style={{ fontSize: '0.85rem', color: 'var(--primary)' }}>Forgot password?</a>
+                                <Link to="/forgot-password" style={{ fontSize: '0.85rem', color: 'var(--primary)' }}>Forgot password?</Link>
                             </div>
                             <div style={{ position: 'relative' }}>
                                 <Lock size={20} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }} />
                                 <input
-                                    type={showPassword ? 'text' : 'password'}
+                                    type={showPassword ? "text" : "password"}
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
                                     placeholder="••••••••"
                                     style={{
-                                        width: '100%', padding: '12px 44px 12px 40px', borderRadius: '8px',
+                                        width: '100%', padding: '12px 40px', borderRadius: '8px',
                                         border: '1px solid var(--border-color)', background: 'var(--surface-color)', color: 'var(--text-color)',
                                         fontSize: '1rem'
                                     }}
@@ -130,25 +198,10 @@ export default function Login() {
                                 />
                                 <button
                                     type="button"
-                                    onClick={() => setShowPassword((v) => !v)}
-                                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                                    onClick={() => setShowPassword(!showPassword)}
                                     style={{
-                                        position: 'absolute',
-                                        right: '12px',
-                                        top: '50%',
-                                        transform: 'translateY(-50%)',
-                                        width: '32px',
-                                        height: '32px',
-                                        padding: 0,
-                                        border: 'none',
-                                        background: 'transparent',
-                                        color: 'var(--text-secondary)',
-                                        outline: 'none',
-                                        boxShadow: 'none',
-                                        cursor: 'pointer',
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center'
+                                        position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)',
+                                        background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer'
                                     }}
                                 >
                                     {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
@@ -162,7 +215,7 @@ export default function Login() {
                             style={{ width: '100%', height: '48px', fontSize: '1rem', display: 'flex', justifyContent: 'center', gap: '8px' }}
                             disabled={isSubmitting}
                         >
-                            {isSubmitting ? <Loader2 className="animate-spin" /> : 'Sign in'}
+                            {isSubmitting ? <Loader2 className="animate-spin" /> : 'Login'}
                         </button>
                     </form>
 
@@ -172,7 +225,11 @@ export default function Login() {
                     </div>
 
                     <div style={{ marginTop: '32px', borderTop: '1px solid var(--border-color)', paddingTop: '24px' }}>
-                        <button className="btn btn-secondary" style={{ width: '100%', justifyContent: 'center', gap: '8px' }}>
+                        <button
+                            className="btn btn-secondary"
+                            style={{ width: '100%', justifyContent: 'center', gap: '8px' }}
+                            onClick={() => handleGoogleLogin()}
+                        >
                             <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" style={{ width: '20px' }} />
                             Sign in with Google
                         </button>
