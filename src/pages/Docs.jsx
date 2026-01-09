@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './Docs.css';
 import { ChevronRight } from 'lucide-react';
 
@@ -15,6 +15,12 @@ const sections = [
 
 export default function Docs() {
     const [activeSection, setActiveSection] = useState('intro');
+    const activeSectionRef = useRef(activeSection);
+    const sectionOffsetsRef = useRef([]);
+
+    useEffect(() => {
+        activeSectionRef.current = activeSection;
+    }, [activeSection]);
 
     const scrollToSection = (id) => {
         const element = document.getElementById(id);
@@ -24,19 +30,58 @@ export default function Docs() {
         }
     };
 
-    // Simple scroll spy
+    // Scroll spy (optimized to avoid scroll jank)
     useEffect(() => {
-        const handleScroll = () => {
-            const scrollPosition = window.scrollY + 200;
-            sections.forEach(section => {
-                const element = document.getElementById(section.id);
-                if (element && element.offsetTop <= scrollPosition) {
-                    setActiveSection(section.id);
+        const offsetPx = 200;
+
+        const computeOffsets = () => {
+            sectionOffsetsRef.current = sections
+                .map((section) => {
+                    const element = document.getElementById(section.id);
+                    if (!element) return null;
+                    return { id: section.id, top: element.offsetTop };
+                })
+                .filter(Boolean);
+        };
+
+        let ticking = false;
+        const onScroll = () => {
+            if (ticking) return;
+            ticking = true;
+
+            window.requestAnimationFrame(() => {
+                const scrollPosition = window.scrollY + offsetPx;
+                const offsets = sectionOffsetsRef.current;
+
+                let nextActive = offsets.length ? offsets[0].id : 'intro';
+                for (let i = 0; i < offsets.length; i += 1) {
+                    if (offsets[i].top <= scrollPosition) {
+                        nextActive = offsets[i].id;
+                    } else {
+                        break;
+                    }
                 }
+
+                if (nextActive && nextActive !== activeSectionRef.current) {
+                    setActiveSection(nextActive);
+                }
+
+                ticking = false;
             });
         };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
+
+        computeOffsets();
+        onScroll();
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', computeOffsets);
+        window.addEventListener('load', computeOffsets);
+
+        return () => {
+            window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('resize', computeOffsets);
+            window.removeEventListener('load', computeOffsets);
+        };
     }, []);
 
     return (
@@ -91,6 +136,30 @@ export default function Docs() {
                             </li>
                         ))}
                     </ul>
+
+                    <div style={{
+                        marginTop: '24px',
+                        padding: '20px',
+                        backgroundColor: 'var(--surface-color)',
+                        border: '1px solid var(--border-color)',
+                        borderRadius: '12px'
+                    }}>
+                        <img
+                            src="/assets/WhatsApp%20Image%202026-01-08%20at%2010.08.42%20PM.jpeg"
+                            alt="Cyber Owl detection workflow diagram"
+                            loading="lazy"
+                            style={{
+                                width: '100%',
+                                height: 'auto',
+                                display: 'block',
+                                borderRadius: '8px',
+                                border: '1px solid var(--border-color)'
+                            }}
+                        />
+                        <div style={{ marginTop: '10px', fontSize: '0.9rem', color: 'var(--text-secondary)', textAlign: 'center' }}>
+                            Detection pipeline overview (Audio → Speech → Fast/ML/BERT checks → Alert).
+                        </div>
+                    </div>
                 </section>
 
                 <section id="features" className="docs-section">

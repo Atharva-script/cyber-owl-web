@@ -32,17 +32,20 @@
     font-size: 0.9rem;
     transition: all 0.2s;
     cursor: pointer;
+    text-decoration: none;
 }
 
 .docs-nav-item:hover {
-    background-color: var(--surface-color);
+    background-color: color-mix(in srgb, var(--primary) 10%, transparent);
     color: var(--text-color);
+    text-decoration: none;
 }
 
 .docs-nav-item.active {
-    background-color: rgba(61, 220, 132, 0.1);
-    color: var(--primary-hover);
-    font-weight: 500;
+    background-color: transparent;
+    color: var(--primary);
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--primary);
 }
 
 .docs-section {
