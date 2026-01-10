@@ -6,6 +6,7 @@ const sendEmail = require('../utils/sendEmail');
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
+const https = require('https');
 
 const router = express.Router();
 
@@ -34,7 +35,47 @@ const getLogoDataUri = () => {
     }
 };
 
-// ... (signup route is unchanged as it sends no email)
+// @route   POST /api/auth/signup
+// @desc    Register new user
+// @access  Public
+router.post('/signup', async (req, res) => {
+    try {
+        const { name, email, password } = req.body;
+
+        // Check if user exists
+        const userExists = await User.findOne({ email });
+
+        if (userExists) {
+            return res.status(400).json({ message: 'User already exists' });
+        }
+
+        // Hash password
+        const salt = await bcrypt.genSalt(10);
+        const hashedPassword = await bcrypt.hash(password, salt);
+
+        // Create user
+        const user = await User.create({
+            name,
+            email,
+            password: hashedPassword,
+        });
+
+        if (user) {
+            res.status(201).json({
+                _id: user.id,
+                name: user.name,
+                email: user.email,
+                avatar: user.avatar,
+                token: generateToken(user.id),
+            });
+        } else {
+            res.status(400).json({ message: 'Invalid user data' });
+        }
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Server error' });
+    }
+});
 
 // @route   POST /api/auth/login
 // @desc    Auth user & get token
@@ -94,7 +135,70 @@ router.post('/login', async (req, res) => {
     }
 });
 
-// ... (google route unchanged)
+// @route   POST /api/auth/google
+// @desc    Google OAuth login
+// @access  Public
+router.post('/google', async (req, res) => {
+    try {
+        const { credential } = req.body;
+
+        // Helper function to make HTTPS request
+        const getGoogleUserInfo = (accessToken) => {
+            return new Promise((resolve, reject) => {
+                const options = {
+                    hostname: 'www.googleapis.com',
+                    path: '/oauth2/v3/userinfo',
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${accessToken}`
+                    }
+                };
+
+                const req = https.request(options, (res) => {
+                    let data = '';
+                    res.on('data', (chunk) => data += chunk);
+                    res.on('end', () => {
+                        if (res.statusCode === 200) {
+                            resolve(JSON.parse(data));
+                        } else {
+                            reject(new Error('Invalid token'));
+                        }
+                    });
+                });
+
+                req.on('error', reject);
+                req.end();
+            });
+        };
+
+        const googleUser = await getGoogleUserInfo(credential);
+
+        // Check if user exists
+        let user = await User.findOne({ email: googleUser.email });
+
+        if (!user) {
+            // Create new user
+            user = await User.create({
+                name: googleUser.name,
+                email: googleUser.email,
+                avatar: googleUser.picture,
+                password: await bcrypt.hash(Math.random().toString(36), 10), // Random password for OAuth users
+            });
+        }
+
+        res.json({
+            _id: user.id,
+            name: user.name,
+            email: user.email,
+            avatar: user.avatar || googleUser.picture,
+            token: generateToken(user.id),
+        });
+
+    } catch (error) {
+        console.error('Google login error:', error);
+        res.status(500).json({ message: 'Google login failed' });
+    }
+});
 
 // @route   POST /api/auth/forgot-password
 // @desc    Forgot Password
