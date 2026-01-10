@@ -1,6 +1,6 @@
 # Cyber Owl
 
-![Cyber Owl Logo](/src/assets/applogo.svg)
+![Cyber Owl Screenshot](./public/assets/screenshot.jpg)
 
 **Cyber Owl** is an advanced AI-powered system designed to detect and mitigate online toxicity. It leverages state-of-the-art Natural Language Processing (NLP) to identify harmful content, hate speech, and harassment in real-time, providing a safer digital environment for everyone.
 
