@@ -1,6 +1,9 @@
 .navbar {
     height: var(--nav-height);
-    background-color: var(--bg-color);
+    background-color: rgba(255, 255, 255, 0.8);
+    /* Light mode fallback */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border-color);
     position: sticky;
     top: 0;
@@ -94,4 +97,8 @@
     .mobile-menu-btn {
         display: block;
     }
+}
+
+[data-theme="dark"] .navbar {
+    background-color: rgba(28, 28, 28, 0.8);
 }

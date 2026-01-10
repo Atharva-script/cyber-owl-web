@@ -32,7 +32,10 @@ const userSchema = new mongoose.Schema({
     isVerified: {
         type: Boolean,
         default: false
-    }
+    },
+    forgotPasswordRequests: [{
+        type: Date
+    }]
 });
 
 module.exports = mongoose.model('User', userSchema);

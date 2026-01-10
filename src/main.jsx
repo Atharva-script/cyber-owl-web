@@ -4,7 +4,7 @@ import { GoogleOAuthProvider } from '@react-oauth/google';
 import './index.css'
 import App from './App.jsx'
 
-const GOOGLE_CLIENT_ID = "206710493640-cut0qt4fdiuo374r2isvt61cc5edcm9k.apps.googleusercontent.com";
+const GOOGLE_CLIENT_ID = "186218679868-n7mlkbugkgtstbtvbo1n1grn6gnlp5oe.apps.googleusercontent.com";
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

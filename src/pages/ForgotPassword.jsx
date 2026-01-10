@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { ArrowLeft, Mail, Loader2 } from 'lucide-react';
-import { motion, useMotionValue, useTransform } from 'framer-motion';
+import { motion as Motion, useMotionValue, useTransform } from 'framer-motion';
 import appLogo from '../assets/applogo.svg';
 
 export default function ForgotPassword() {
@@ -72,7 +72,7 @@ export default function ForgotPassword() {
                 }}></div>
 
                 {/* Animated Background Elements */}
-                <motion.div
+                <Motion.div
                     animate={{ y: [0, -40, 0], opacity: [0.3, 0.6, 0.3] }}
                     transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
                     style={{
@@ -82,7 +82,7 @@ export default function ForgotPassword() {
                         filter: 'blur(60px)', opacity: 0.4, mixBlendMode: 'screen'
                     }}
                 />
-                <motion.div
+                <Motion.div
                     animate={{ y: [0, 30, 0], x: [0, -20, 0], opacity: [0.3, 0.5, 0.3] }}
                     transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 1 }}
                     style={{
@@ -93,14 +93,14 @@ export default function ForgotPassword() {
                     }}
                 />
 
-                <motion.div
+                <Motion.div
                     style={{ x, y, rotateX, rotateY, zIndex: 1 }}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}
                 >
                     <div style={{ textAlign: 'center' }}>
-                        <motion.img
+                        <Motion.img
                             src={appLogo}
                             alt="Logo"
                             animate={{ y: [0, -20, 0] }}
@@ -112,7 +112,7 @@ export default function ForgotPassword() {
                             Restore access to your secure dashboard.
                         </p>
                     </div>
-                </motion.div>
+                </Motion.div>
             </div>
 
             {/* Right Side - Form */}

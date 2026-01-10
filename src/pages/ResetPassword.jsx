@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { ArrowLeft, Lock, Loader2, Eye, EyeOff } from 'lucide-react';
-import { motion, useMotionValue, useTransform } from 'framer-motion';
+import { motion as Motion, useMotionValue, useTransform } from 'framer-motion';
 import appLogo from '../assets/applogo.svg';
 
 export default function ResetPassword() {
@@ -83,7 +83,7 @@ export default function ResetPassword() {
                 }}></div>
 
                 {/* Animated Background Elements */}
-                <motion.div
+                <Motion.div
                     animate={{ y: [0, -40, 0], opacity: [0.3, 0.6, 0.3] }}
                     transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
                     style={{
@@ -93,7 +93,7 @@ export default function ResetPassword() {
                         filter: 'blur(60px)', opacity: 0.4, mixBlendMode: 'screen'
                     }}
                 />
-                <motion.div
+                <Motion.div
                     animate={{ y: [0, 30, 0], x: [0, -20, 0], opacity: [0.3, 0.5, 0.3] }}
                     transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 1 }}
                     style={{
@@ -104,14 +104,14 @@ export default function ResetPassword() {
                     }}
                 />
 
-                <motion.div
+                <Motion.div
                     style={{ x, y, rotateX, rotateY, zIndex: 1 }}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}
                 >
                     <div style={{ textAlign: 'center' }}>
-                        <motion.img
+                        <Motion.img
                             src={appLogo}
                             alt="Logo"
                             animate={{ y: [0, -20, 0] }}
@@ -123,7 +123,7 @@ export default function ResetPassword() {
                             Secure your account with a strong new password.
                         </p>
                     </div>
-                </motion.div>
+                </Motion.div>
             </div>
 
             {/* Right Side - Form */}

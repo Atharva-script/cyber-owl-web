@@ -2,18 +2,20 @@ import React, { useState } from 'react';
 import { Download, Monitor } from 'lucide-react'; // Using Ban icon for restricted
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function DownloadSection() {
     const [activeTab, setActiveTab] = useState('windows');
     const navigate = useNavigate();
     const { user } = useAuth();
+    const { t } = useLanguage();
 
     const downloads = {
         windows: {
             url: "#",
             size: "145 MB",
             version: "1.0.0 (64-bit)",
-            instructions: "Recommended for Windows 10/11",
+            instructions: t('download.rec'),
             enabled: true
         }
     };
@@ -31,9 +33,9 @@ export default function DownloadSection() {
     };
 
     return (
-        <section id="download" style={{ padding: '80px 0', backgroundColor: 'var(--bg-color)' }}>
+        <section id="download" style={{ padding: '80px 0', backgroundColor: 'transparent' }}>
             <div className="container">
-                <h2 style={{ fontSize: '2.5rem', marginBottom: '48px', textAlign: 'center' }}>Download Cyber Owl</h2>
+                <h2 style={{ fontSize: '2.5rem', marginBottom: '48px', textAlign: 'center' }}>{t('download.title')}</h2>
 
                 <div style={{
                     maxWidth: '1000px',
@@ -64,7 +66,7 @@ export default function DownloadSection() {
                     {/* Content */}
                     <div style={{ padding: '48px' }}>
                         <h3 style={{ fontSize: '2rem', marginBottom: '8px' }}>
-                            Download for Windows
+                            {t('download.windows')}
                         </h3>
 
                         <p style={{ color: 'var(--text-secondary)', marginBottom: '32px' }}>{downloads.windows.version} • {downloads.windows.size}</p>
@@ -73,12 +75,12 @@ export default function DownloadSection() {
                             style={{ width: '100%', height: '64px', fontSize: '1.2rem', marginBottom: '16px' }}
                             onClick={handleDownloadClick}
                         >
-                            <Download size={24} /> Download Windows Installer
+                            <Download size={24} /> {t('download.btn')}
                         </button>
 
                         <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
                             {downloads.windows.instructions}<br />
-                            By downloading, you agree to the Terms and Conditions.
+                            {t('download.terms')}
                         </p>
                     </div>
 

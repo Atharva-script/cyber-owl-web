@@ -3,8 +3,9 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useGoogleLogin } from '@react-oauth/google';
 import { ArrowLeft, Mail, Lock, Loader2, Eye, EyeOff } from 'lucide-react';
-import { motion, useMotionValue, useTransform } from 'framer-motion';
+import { motion as Motion, useMotionValue, useTransform } from 'framer-motion';
 import appLogo from '../assets/applogo.svg';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Login() {
     const [email, setEmail] = useState('');
@@ -16,6 +17,7 @@ export default function Login() {
     const { login, googleLogin } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
+    const { t } = useLanguage();
 
     const x = useMotionValue(0);
     const y = useMotionValue(0);
@@ -43,7 +45,7 @@ export default function Login() {
             await login(email, password);
             const redirectTo = location.state?.redirectTo;
             navigate(redirectTo || '/');
-        } catch (err) {
+        } catch {
             setError('Invalid email or password');
         } finally {
             setIsSubmitting(false);
@@ -56,7 +58,7 @@ export default function Login() {
                 await googleLogin(tokenResponse.access_token);
                 const redirectTo = location.state?.redirectTo;
                 navigate(redirectTo || '/');
-            } catch (error) {
+            } catch {
                 setError('Google login failed');
             }
         },
@@ -83,25 +85,27 @@ export default function Login() {
                     overflow: 'hidden',
                     perspective: 1000
                 }}>
-                {/* Animated Background Elements */}
-                <motion.div
-                    animate={{ y: [0, -40, 0], opacity: [0.3, 0.6, 0.3] }}
-                    transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+                {/* Animated Background Elements (Entry Only) */}
+                <Motion.div
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 0.4, scale: 1 }}
+                    transition={{ duration: 1.5, ease: "easeOut" }}
                     style={{
                         position: 'absolute', top: '10%', left: '10%',
                         width: '300px', height: '300px', borderRadius: '50%',
                         background: 'radial-gradient(circle, var(--primary) 0%, transparent 70%)',
-                        filter: 'blur(60px)', opacity: 0.4, mixBlendMode: 'screen'
+                        filter: 'blur(60px)', mixBlendMode: 'screen'
                     }}
                 />
-                <motion.div
-                    animate={{ y: [0, 30, 0], x: [0, -20, 0], opacity: [0.3, 0.5, 0.3] }}
-                    transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                <Motion.div
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 0.4, scale: 1 }}
+                    transition={{ duration: 1.5, ease: "easeOut", delay: 0.2 }}
                     style={{
                         position: 'absolute', bottom: '20%', right: '5%',
                         width: '250px', height: '250px', borderRadius: '50%',
                         background: 'radial-gradient(circle, var(--secondary) 0%, transparent 70%)',
-                        filter: 'blur(50px)', opacity: 0.4, mixBlendMode: 'screen'
+                        filter: 'blur(50px)', mixBlendMode: 'screen'
                     }}
                 />
 
@@ -113,26 +117,24 @@ export default function Login() {
                     mixBlendMode: 'overlay'
                 }}></div>
 
-                <motion.div
+                <Motion.div
                     style={{ x, y, rotateX, rotateY, zIndex: 1 }}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}
                 >
                     <div style={{ textAlign: 'center' }}>
-                        <motion.img
+                        <img
                             src={appLogo}
                             alt="Logo"
-                            animate={{ y: [0, -20, 0] }}
-                            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                             style={{ width: '350px', display: 'block', margin: '0 auto -80px auto', filter: 'drop-shadow(0 20px 30px rgba(0,0,0,0.3))' }}
                         />
-                        <h1 style={{ fontSize: '3rem', marginBottom: '16px' }}>Welcome Back</h1>
+                        <h1 style={{ fontSize: '3rem', marginBottom: '16px' }}>{t("login.welcome")}</h1>
                         <p style={{ fontSize: '1.2rem', opacity: 0.9, maxWidth: '400px', margin: '0 auto' }}>
-                            Securely access your dashboard and monitor real-time threat detection metrics.
+                            {t("login.subtitle")}
                         </p>
                     </div>
-                </motion.div>
+                </Motion.div>
             </div>
 
             {/* Right Side - Form */}
@@ -141,15 +143,15 @@ export default function Login() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 padding: '48px',
-                background: 'var(--bg-color)'
+                background: 'transparent'
             }}>
                 <div style={{ width: '100%', maxWidth: '420px' }}>
                     <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-secondary)', marginBottom: '32px', fontSize: '0.9rem' }}>
-                        <ArrowLeft size={16} /> Back to Home
+                        <ArrowLeft size={16} /> {t("login.back")}
                     </Link>
 
-                    <h2 style={{ fontSize: '2rem', marginBottom: '8px' }}>Login</h2>
-                    <p style={{ color: 'var(--text-secondary)', marginBottom: '32px' }}>Enter your details to access your account.</p>
+                    <h2 style={{ fontSize: '2rem', marginBottom: '8px' }}>{t("login.title")}</h2>
+                    <p style={{ color: 'var(--text-secondary)', marginBottom: '32px' }}>{t("login.desc")}</p>
 
                     {error && (
                         <div style={{ padding: '12px', borderRadius: '8px', background: 'rgba(255, 59, 48, 0.1)', color: '#ff3b30', marginBottom: '24px', fontSize: '0.9rem' }}>
@@ -159,7 +161,7 @@ export default function Login() {
 
                     <form onSubmit={handleSubmit}>
                         <div style={{ marginBottom: '20px' }}>
-                            <label style={{ display: 'block', marginBottom: '8px', fontSize: '0.9rem', fontWeight: 500 }}>Email Address</label>
+                            <label style={{ display: 'block', marginBottom: '8px', fontSize: '0.9rem', fontWeight: 500 }}>{t("login.email")}</label>
                             <div style={{ position: 'relative' }}>
                                 <Mail size={20} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }} />
                                 <input
@@ -179,8 +181,8 @@ export default function Login() {
 
                         <div style={{ marginBottom: '24px' }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                                <label style={{ fontSize: '0.9rem', fontWeight: 500 }}>Password</label>
-                                <Link to="/forgot-password" style={{ fontSize: '0.85rem', color: 'var(--primary)' }}>Forgot password?</Link>
+                                <label style={{ fontSize: '0.9rem', fontWeight: 500 }}>{t("login.pass")}</label>
+                                <Link to="/forgot-password" style={{ fontSize: '0.85rem', color: 'var(--primary)' }}>{t("login.forgot")}</Link>
                             </div>
                             <div style={{ position: 'relative' }}>
                                 <Lock size={20} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }} />
@@ -215,14 +217,11 @@ export default function Login() {
                             style={{ width: '100%', height: '48px', fontSize: '1rem', display: 'flex', justifyContent: 'center', gap: '8px' }}
                             disabled={isSubmitting}
                         >
-                            {isSubmitting ? <Loader2 className="animate-spin" /> : 'Login'}
+                            {isSubmitting ? <Loader2 className="animate-spin" /> : t("login.btn")}
                         </button>
                     </form>
 
-                    <div style={{ marginTop: '24px', textAlign: 'center' }}>
-                        <span style={{ color: 'var(--text-secondary)' }}>Don't have an account? </span>
-                        <Link to="/signup" style={{ color: 'var(--primary)', fontWeight: 500 }}>Sign up</Link>
-                    </div>
+
 
                     <div style={{ marginTop: '32px', borderTop: '1px solid var(--border-color)', paddingTop: '24px' }}>
                         <button
@@ -231,7 +230,7 @@ export default function Login() {
                             onClick={() => handleGoogleLogin()}
                         >
                             <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" style={{ width: '20px' }} />
-                            Sign in with Google
+                            {t("login.google")}
                         </button>
                     </div>
                 </div>

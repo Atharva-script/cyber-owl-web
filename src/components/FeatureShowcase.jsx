@@ -1,13 +1,20 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { useLanguage } from '../context/LanguageContext';
+import TiltImage from './TiltImage';
+
 
 const FeatureShowcase = ({ title, description, image, align = 'left', theme = 'light' }) => {
     const isLeft = align === 'left';
+    const { t } = useLanguage();
+
+    // Check if title/desc are keys in language context, otherwise use them as literals
+    const displayTitle = title.includes('.') ? t(title) : title;
+    const displayDesc = description.includes('.') ? t(description) : description;
 
     return (
         <div style={{
             padding: '80px 0',
-            backgroundColor: theme === 'dark' ? '#202124' : 'var(--bg-color)',
+            backgroundColor: theme === 'dark' ? '#202124' : 'transparent',
             color: theme === 'dark' ? '#fff' : 'var(--text-color)'
         }}>
             <div className="container" style={{
@@ -18,24 +25,15 @@ const FeatureShowcase = ({ title, description, image, align = 'left', theme = 'l
             }}>
                 {/* Text Side */}
                 <div style={{ order: isLeft ? 1 : 2 }}>
-                    <h2 style={{ fontSize: '2.5rem', marginBottom: '24px', fontWeight: '600' }}>{title}</h2>
+                    <h2 style={{ fontSize: '2.5rem', marginBottom: '24px', fontWeight: '600' }}>{displayTitle}</h2>
                     <p style={{ fontSize: '1.25rem', color: theme === 'dark' ? '#9aa0a6' : 'var(--text-secondary)', lineHeight: '1.6' }}>
-                        {description}
+                        {displayDesc}
                     </p>
                 </div>
 
                 {/* Image Side */}
                 <div style={{ order: isLeft ? 2 : 1 }}>
-                    <img
-                        src={image}
-                        alt={title}
-                        style={{
-                            width: '100%',
-                            borderRadius: '16px',
-                            boxShadow: '0 12px 24px rgba(0,0,0,0.1)',
-                            border: '1px solid var(--border-color)'
-                        }}
-                    />
+                    <TiltImage src={image} alt={displayTitle} />
                 </div>
             </div>
         </div>

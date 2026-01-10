@@ -61,7 +61,15 @@ body {
   background-color: var(--bg-color);
   color: var(--text-color);
   transition: background-color 0.3s, color 0.3s;
+  overflow-x: hidden;
+  /* Prevent horizontal scroll from background elements */
+  position: relative;
 }
+
+/* Subtle Grid Pattern */
+
+
+
 
 a {
   font-weight: 500;

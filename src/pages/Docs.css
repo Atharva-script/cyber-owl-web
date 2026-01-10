@@ -13,7 +13,7 @@
     height: calc(100vh - var(--nav-height));
     overflow-y: auto;
     border-right: 1px solid var(--border-color);
-    background-color: var(--bg-color);
+    background-color: transparent;
     padding: 24px;
 }
 

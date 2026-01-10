@@ -1,22 +1,24 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './Docs.css';
 import { ChevronRight } from 'lucide-react';
-
-const sections = [
-    { id: 'intro', title: 'Introduction' },
-    { id: 'problem', title: 'Problem Statement' },
-    { id: 'architecture', title: 'System Architecture' },
-    { id: 'workflow', title: 'Workflow' },
-    { id: 'features', title: 'Features' },
-    { id: 'installation', title: 'Installation Process' },
-    { id: 'technologies', title: 'Technologies Used' },
-    { id: 'screenshots', title: 'Screenshots' },
-];
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Docs() {
+    const { t } = useLanguage();
     const [activeSection, setActiveSection] = useState('intro');
     const activeSectionRef = useRef(activeSection);
     const sectionOffsetsRef = useRef([]);
+
+    const sections = [
+        { id: 'intro', title: t('docs.nav.intro') },
+        { id: 'problem', title: t('docs.nav.problem') },
+        { id: 'architecture', title: t('docs.nav.arch') },
+        { id: 'workflow', title: t('docs.nav.workflow') },
+        { id: 'features', title: t('docs.nav.features') },
+        { id: 'installation', title: t('docs.nav.install') },
+        { id: 'technologies', title: t('docs.nav.tech') },
+        { id: 'screenshots', title: t('docs.nav.screens') },
+    ];
 
     useEffect(() => {
         activeSectionRef.current = activeSection;
@@ -87,7 +89,7 @@ export default function Docs() {
     return (
         <div className="docs-container">
             <aside className="docs-sidebar">
-                <h3 style={{ paddingBottom: '16px', borderBottom: '1px solid var(--border-color)', marginBottom: '16px' }}>Documentation</h3>
+                <h3 style={{ paddingBottom: '16px', borderBottom: '1px solid var(--border-color)', marginBottom: '16px' }}>{t('navbar.docs')}</h3>
                 <nav>
                     {sections.map(section => (
                         <a
@@ -103,23 +105,23 @@ export default function Docs() {
 
             <div className="docs-content">
                 <section id="intro" className="docs-section">
-                    <h1 className="docs-h1">Introduction</h1>
+                    <h1 className="docs-h1">{t('docs.intro.title')}</h1>
                     <p className="docs-p">
-                        Cybew Owl is an advanced automated system designed to detect and mitigate online toxicity. With the rise of social media, cyberbullying has become a critical issue affecting mental health globally. Cyber Owl leverages state-of-the-art Artificial Intelligence to identifying harmful content in real-time.
+                        {t('docs.intro.content')}
                     </p>
                 </section>
 
                 <section id="problem" className="docs-section">
-                    <h2 className="docs-h2">Problem Statement</h2>
+                    <h2 className="docs-h2">{t('docs.prob.title')}</h2>
                     <p className="docs-p">
-                        Traditional content moderation is manual, slow, and prone to human error. Cyberbullying often goes unnoticed until significant damage is done. Cyber Owl addresses this by providing an automated, scalable solution that monitors interactions 24/7.
+                        {t('docs.prob.content')}
                     </p>
                 </section>
 
                 <section id="architecture" className="docs-section">
-                    <h2 className="docs-h2">System Architecture</h2>
+                    <h2 className="docs-h2">{t('docs.arch.title')}</h2>
                     <p className="docs-p">
-                        The system follows a microservices architecture with a Python/FastAPI backend for ML processing and a React frontend for the dashboard.
+                        {t('docs.arch.content')}
                     </p>
                     <div style={{ padding: '20px', backgroundColor: 'var(--surface-color)', border: '1px solid var(--border-color)', borderRadius: '8px', textAlign: 'center' }}>
                         [System Architecture Diagram Placeholder]
@@ -127,9 +129,15 @@ export default function Docs() {
                 </section>
 
                 <section id="workflow" className="docs-section">
-                    <h2 className="docs-h2">Workflow</h2>
+                    <h2 className="docs-h2">{t('docs.work.title')}</h2>
                     <ul style={{ listStyle: 'none', padding: 0 }}>
-                        {['User posts comment', 'System intercepts text', 'AI Model analyzes sentiment/toxicity', 'Score calculated', 'Action taken (Flag/Block/Alert)'].map((step, i) => (
+                        {[
+                            t('docs.work.step1'),
+                            t('docs.work.step2'),
+                            t('docs.work.step3'),
+                            t('docs.work.step4'),
+                            t('docs.work.step5')
+                        ].map((step, i) => (
                             <li key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px', color: 'var(--text-secondary)' }}>
                                 <ChevronRight size={16} color="var(--primary)" />
                                 {step}
@@ -163,17 +171,15 @@ export default function Docs() {
                 </section>
 
                 <section id="features" className="docs-section">
-                    <h2 className="docs-h2">Features</h2>
+                    <h2 className="docs-h2">{t('docs.feat.title')}</h2>
                     <p className="docs-p">
-                        <strong>Toxic Content Detection:</strong> High-accuracy classification of insults, threats, and hate speech.<br />
-                        <strong>Multi-lingual:</strong> Supports English, Spanish, and French.<br />
-                        <strong>Reporting:</strong> PDF generation for incindent reports.
+                        {t('docs.feat.content')}
                     </p>
                 </section>
 
                 <section id="installation" className="docs-section">
-                    <h2 className="docs-h2">Installation Process</h2>
-                    <p className="docs-p">Follow these steps to set up Cyber Owl locally:</p>
+                    <h2 className="docs-h2">{t('docs.inst.title')}</h2>
+                    <p className="docs-p">{t('docs.inst.content')}</p>
 
                     <div className="code-block">
                         <div style={{ color: '#5c6370', marginBottom: '8px' }}># Clone the repository</div>
@@ -192,7 +198,7 @@ export default function Docs() {
                 </section>
 
                 <section id="technologies" className="docs-section">
-                    <h2 className="docs-h2">Technologies Used</h2>
+                    <h2 className="docs-h2">{t('docs.tech.title')}</h2>
                     <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                         {['React', 'Python', 'TensorFlow', 'FastAPI', 'PostgreSQL', 'Docker'].map(tech => (
                             <span key={tech} style={{ padding: '6px 16px', backgroundColor: 'var(--surface-color)', borderRadius: '20px', border: '1px solid var(--border-color)', fontSize: '0.9rem' }}>
@@ -203,7 +209,7 @@ export default function Docs() {
                 </section>
 
                 <section id="screenshots" className="docs-section">
-                    <h2 className="docs-h2">Screenshots</h2>
+                    <h2 className="docs-h2">{t('docs.screen.title')}</h2>
                     <img src="/assets/dashboard.png" alt="Dashboard" style={{ width: '100%', borderRadius: '8px', border: '1px solid var(--border-color)' }} />
                 </section>
             </div>
