@@ -144,7 +144,7 @@ export default function Navbar() {
                             <button
                                 onClick={() => setIsProfileOpen(!isProfileOpen)}
                                 style={{
-                                    background: 'none', border: 'none', cursor: 'pointer', padding: 0,
+                                    background: 'none', cursor: 'pointer', padding: 0,
                                     borderRadius: '50%', border: isProfileOpen ? '2px solid var(--primary)' : '2px solid transparent',
                                     transition: 'all 0.2s'
                                 }}

@@ -1,6 +1,7 @@
 import React from 'react';
-import { useLanguage } from '../context/LanguageContext';
-import TiltImage from './TiltImage';
+import TiltImage from '../common/TiltImage';
+import { useLanguage } from '../../context/LanguageContext';
+
 
 
 const FeatureShowcase = ({ title, description, image, align = 'left', theme = 'light' }) => {

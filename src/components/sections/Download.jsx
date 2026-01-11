@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Download, Monitor } from 'lucide-react'; // Using Ban icon for restricted
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import { useLanguage } from '../context/LanguageContext';
+import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../context/LanguageContext';
 
 export default function DownloadSection() {
     const [activeTab, setActiveTab] = useState('windows');
