@@ -1,10 +1,10 @@
 import React, { createContext, useContext, useEffect, useState, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { useTheme } from '../context/ThemeContext';
-import { useAuth } from '../context/AuthContext';
-import { useLanguage } from '../context/LanguageContext';
-import { Sun, Moon, Menu, X, User, LogOut, Settings, UserPlus, ChevronRight, Globe, Check } from 'lucide-react';
-import appLogo from '../assets/applogo.svg';
+import { useTheme } from '../../context/ThemeContext';
+import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../context/LanguageContext';
+import { Sun, Moon, Menu, X, User, LogOut, Settings, UserPlus, ChevronRight, Globe, Check, LayoutDashboard } from 'lucide-react';
+import appLogo from '../../assets/applogo.svg';
 import './Navbar.css';
 
 export default function Navbar() {
@@ -196,6 +196,34 @@ export default function Navbar() {
                                         </div>
                                         <h3 style={{ fontSize: '1.4rem', margin: 0 }}>{t('profile.greeting')}, {user.name.split(' ')[0]}!</h3>
                                     </div>
+
+                                    {/* Dashboard Button */}
+                                    <Link to="/dashboard" style={{
+                                        width: '100%',
+                                        marginBottom: '12px', // Reduce margin to fit both buttons 
+                                        textDecoration: 'none'
+                                    }}>
+                                        <div style={{
+                                            border: '1px solid var(--border-color)',
+                                            borderRadius: '50px', // Consistent rounded style
+                                            padding: '10px',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                            gap: '8px',
+                                            color: 'var(--bg-color)',
+                                            backgroundColor: 'var(--primary)', // Make it stand out
+                                            fontWeight: '500',
+                                            fontSize: '0.95rem',
+                                            transition: 'transform 0.1s'
+                                        }}
+                                            onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.02)'}
+                                            onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
+                                        >
+                                            <LayoutDashboard size={18} />
+                                            Dashboard
+                                        </div>
+                                    </Link>
 
                                     {/* Manage Account Button */}
                                     <Link to="/reset-password/request" style={{

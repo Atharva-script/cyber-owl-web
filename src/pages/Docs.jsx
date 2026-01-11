@@ -210,7 +210,53 @@ export default function Docs() {
 
                 <section id="screenshots" className="docs-section">
                     <h2 className="docs-h2">{t('docs.screen.title')}</h2>
-                    <img src="/assets/dashboard.png" alt="Dashboard" style={{ width: '100%', borderRadius: '8px', border: '1px solid var(--border-color)' }} />
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '32px' }}>
+                        {[
+                            { src: '-2.jpg', title: 'Cyber Owl Interface' },
+                            { src: '1.png', title: 'Main Login System' },
+                            { src: '-1.png', title: 'Dashboard Overview' },
+                            { src: '2.png', title: 'Analysis Result' },
+                            { src: '3.png', title: 'Detailed Report' },
+                            { src: '4.png', title: 'Threat Monitor' },
+                            { src: '5.png', title: 'User Management' },
+                            { src: '6.png', title: 'Settings' },
+                            { src: '7.png', title: 'Logs' },
+                            { src: '8.png', title: 'System Health' },
+                            { src: '9.png', title: 'Security Alerts' }
+                        ].map((item, index) => (
+                            <div key={index} style={{
+                                borderRadius: '12px',
+                                border: '1px solid var(--border-color)',
+                                background: 'var(--surface-color)',
+                                overflow: 'hidden',
+                                transition: 'transform 0.2s',
+                                boxShadow: '0 4px 6px rgba(0,0,0,0.05)'
+                            }}
+                                onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-5px)'}
+                                onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}
+                            >
+                                <div style={{ overflow: 'hidden', aspectRatio: '16/9' }}>
+                                    <img
+                                        src={`/assets/screenshots/${item.src}`}
+                                        alt={item.title}
+                                        loading="lazy"
+                                        style={{
+                                            width: '100%',
+                                            height: '100%',
+                                            objectFit: 'cover',
+                                            display: 'block',
+                                            transition: 'transform 0.5s ease'
+                                        }}
+                                        onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.1)'}
+                                        onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
+                                    />
+                                </div>
+                                <div style={{ padding: '16px', textAlign: 'center' }}>
+                                    <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 500 }}>{item.title}</h3>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
                 </section>
             </div>
         </div>

@@ -19,22 +19,7 @@ export default function Login() {
     const location = useLocation();
     const { t } = useLanguage();
 
-    const x = useMotionValue(0);
-    const y = useMotionValue(0);
-    const rotateX = useTransform(y, [-100, 100], [10, -10]);
-    const rotateY = useTransform(x, [-100, 100], [-10, 10]);
-
-    function handleMouseMove(event) {
-        const rect = event.currentTarget.getBoundingClientRect();
-        const width = rect.width;
-        const height = rect.height;
-        const mouseX = event.clientX - rect.left;
-        const mouseY = event.clientY - rect.top;
-        const xPct = mouseX / width - 0.5;
-        const yPct = mouseY / height - 0.5;
-        x.set(xPct * 20);
-        y.set(yPct * 20);
-    }
+    // Mouse movement effect removed for static logo
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -71,8 +56,6 @@ export default function Login() {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', minHeight: 'calc(100vh - 64px)' }}>
             {/* Left Side - Image/Brand */}
             <div
-                onMouseMove={handleMouseMove}
-                onMouseLeave={() => { x.set(0); y.set(0); }}
                 style={{
                     background: 'linear-gradient(135deg, color-mix(in srgb, var(--primary) 75%, var(--bg-color) 25%) 0%, color-mix(in srgb, var(--secondary) 75%, var(--bg-color) 25%) 100%)',
                     display: 'flex',
@@ -109,6 +92,19 @@ export default function Login() {
                     }}
                 />
 
+                {/* Grid Pattern Overlay */}
+                <div style={{
+                    position: 'absolute',
+                    top: 0, left: 0, right: 0, bottom: 0,
+                    backgroundImage: `
+                        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px)
+                    `,
+                    backgroundSize: '50px 50px',
+                    opacity: 0.6,
+                    pointerEvents: 'none'
+                }}></div>
+
                 <div style={{
                     position: 'absolute',
                     top: 0, left: 0, right: 0, bottom: 0,
@@ -118,7 +114,7 @@ export default function Login() {
                 }}></div>
 
                 <Motion.div
-                    style={{ x, y, rotateX, rotateY, zIndex: 1 }}
+                    style={{ zIndex: 1 }}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}

@@ -11,6 +11,7 @@ import Signup from './pages/Signup';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
 import ReleaseNotes from './pages/ReleaseNotes';
+import Dashboard from './pages/Dashboard';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import { LanguageProvider } from './context/LanguageContext';
@@ -32,6 +33,8 @@ function App() {
                 <Route path="release-notes" element={<ReleaseNotes />} />
                 <Route path="forgot-password" element={<ForgotPassword />} />
                 <Route path="reset-password/:token" element={<ResetPassword />} />
+                <Route path="signup" element={<Signup />} />
+                <Route path="dashboard" element={<Dashboard />} />
               </Route>
             </Routes>
           </Router>

@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
-import Hero from '../components/Hero';
-import Download from '../components/Download';
-import FeatureShowcase from '../components/FeatureShowcase';
+import Hero from '../components/sections/Hero';
+import Download from '../components/sections/Download';
+import FeatureShowcase from '../components/sections/FeatureShowcase';
 import { ArrowRight } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';

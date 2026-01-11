@@ -1,8 +1,8 @@
 import React from 'react';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import Navbar from '../components/layout/Navbar';
+import Footer from '../components/layout/Footer';
 import { Outlet } from 'react-router-dom';
-import Background from '../components/Background';
+import Background from '../components/layout/Background';
 
 export default function MainLayout() {
     return (

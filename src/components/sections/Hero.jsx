@@ -2,9 +2,9 @@ import React from 'react';
 import { motion as Motion } from 'framer-motion';
 import { Download, ArrowRight, FileText } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import { useLanguage } from '../context/LanguageContext';
-import TiltImage from './TiltImage';
+import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../context/LanguageContext';
+import TiltImage from '../common/TiltImage';
 import './Hero.css';
 
 export default function Hero() {

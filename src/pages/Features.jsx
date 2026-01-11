@@ -1,6 +1,6 @@
 import React from 'react';
 import { ShieldAlert, Activity, Mail, Languages, Lock, FileText } from 'lucide-react';
-import '../components/Features.css';
+import './Features.css';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function FeaturesPage() {

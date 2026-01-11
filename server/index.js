@@ -47,6 +47,7 @@ app.get('/health', (req, res) => {
 
 // Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/stats', require('./routes/stats'));
 
 // Database Connection
 mongoose.connect(process.env.MONGO_URI)
