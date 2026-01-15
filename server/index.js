@@ -50,16 +50,26 @@ app.get('/health', (req, res) => {
 
 
 // Database Connection
-mongoose.connect(process.env.MONGO_URI)
-    .then(() => {
+const connectDB = async () => {
+    if (mongoose.connection.readyState >= 1) return;
+    try {
+        await mongoose.connect(process.env.MONGO_URI);
         console.log('Connected to MongoDB');
+    } catch (err) {
+        console.error('Database connection error:', err);
+    }
+};
+
+// Connect to DB immediately for local dev, or lazily for serverless
+connectDB().then(() => {
+    // Only listen if running directly (not required for Vercel)
+    if (require.main === module) {
         app.listen(PORT, () => {
             console.log(`Server running on port ${PORT}`);
             console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
         });
-    })
-    .catch((err) => {
-        console.error('Database connection error:', err);
-        process.exit(1); // Exit if database connection fails
-    });
+    }
+});
+
+module.exports = app;
 
