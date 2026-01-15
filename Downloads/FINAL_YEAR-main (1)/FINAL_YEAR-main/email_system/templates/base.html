@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Cyber Owl Notification{% endblock %}</title>
+    <style>
+        /* Base Resets */
+        body,
+        table,
+        td,
+        a {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+
+        table,
+        td {
+            mso-table-lspace: 0pt;
+            mso-table-rspace: 0pt;
+        }
+
+        img {
+            -ms-interpolation-mode: bicubic;
+            border: 0;
+            outline: none;
+            text-decoration: none;
+        }
+
+        /* Main Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100% !important;
+            height: 100% !important;
+            background-color: #0f172a;
+            /* Slate 900 */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #e2e8f0;
+            /* Slate 200 */
+        }
+
+        .wrapper {
+            width: 100%;
+            table-layout: fixed;
+            background-color: #0f172a;
+            padding-bottom: 40px;
+        }
+
+        .main-table {
+            background-color: #1e293b;
+            /* Slate 800 */
+            margin: 0 auto;
+            width: 100%;
+            max-width: 600px;
+            border-spacing: 0;
+            font-family: sans-serif;
+            color: #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: auto;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+        }
+
+        .brand-name {
+            font-size: 28px;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .brand-subtitle {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 5px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Content */
+        .content-cell {
+            padding: 40px 30px;
+        }
+
+        .heading {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .text {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #cbd5e1;
+            /* Slate 300 */
+        }
+
+        /* Buttons & Actions */
+        .btn-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .btn {
+            background-color: #3b82f6;
+            color: #ffffff !important;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.5);
+            transition: all 0.2s;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #0f172a;
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid #334155;
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .social-link {
+            color: #64748b;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        /* Utilities */
+        .highlight {
+            color: #3b82f6;
+            font-weight: 700;
+        }
+
+        .card {
+            background-color: #334155;
+            /* Slate 700 */
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #3b82f6;
+        }
+
+        /* Responsive */
+        @media screen and (max-width: 600px) {
+            .content-cell {
+                padding: 30px 20px;
+            }
+
+            .heading {
+                font-size: 20px;
+            }
+
+            .main-table {
+                width: 100% !important;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <center class="wrapper">
+        <table class="main-table">
+            <!-- Header -->
+            <tr>
+                <td class="header">
+                    <img src="https://cyber-owl.netlify.app/assets/logo.png" alt="Cyber Owl" class="logo-img">
+                    <h1 class="brand-name">CYBER OWL</h1>
+                    <div class="brand-subtitle">Guardian of the Digital Realm</div>
+                </td>
+            </tr>
+
+            <!-- Content -->
+            <tr>
+                <td class="content-cell">
+                    {% block content %}
+                    <h2 class="heading">Notification</h2>
+                    <p class="text">You have a new notification from Cyber Owl.</p>
+                    {% endblock %}
+                </td>
+            </tr>
+
+            <!-- Footer -->
+            <tr>
+                <td class="footer">
+                    <p class="footer-text">
+                        &copy; 2026 Cyber Owl Defense System. All rights reserved.<br>
+                        Ensuring a safer digital environment for everyone.
+                    </p>
+                    <p class="footer-text">
+                        <a href="#" class="social-link">Website</a> |
+                        <a href="#" class="social-link">Support</a> |
+                        <a href="#" class="social-link">Privacy</a>
+                    </p>
+                </td>
+            </tr>
+        </table>
+    </center>
+</body>
+
+</html>

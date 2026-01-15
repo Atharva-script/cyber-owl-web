@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Monitoring Started - Cyber Owl{% endblock %}
+
+{% block content %}
+<div style="text-align: center;">
+    <div style="margin-bottom: 20px;">
+        <!-- Green Play Icon -->
+        <svg style="width: 64px; height: 64px; color: #22c55e;" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z">
+            </path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+    </div>
+
+    <h2 class="heading" style="color: #22c55e;">Monitoring Active</h2>
+
+    <p class="text">
+        The Cyber Owl protection system has been successfully started on the target device.
+    </p>
+
+    <div class="card" style="border-left-color: #22c55e;">
+        <p style="margin: 0; font-size: 14px; color: #cbd5e1;">
+            <strong>Started At:</strong> {{ timestamp }}
+        </p>
+    </div>
+
+    <p class="text" style="font-size: 14px;">
+        You will receive real-time alerts if any abusive or harmful content is detected.
+    </p>
+</div>
+{% endblock %}

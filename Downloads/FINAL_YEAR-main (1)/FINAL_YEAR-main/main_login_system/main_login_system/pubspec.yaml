@@ -1,0 +1,53 @@
+name: main_login_system
+description: A Flutter login system application.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+  http: ^1.1.0
+  font_awesome_flutter: ^10.12.0
+  shared_preferences: ^2.5.4
+  image_picker: ^1.0.7
+  flutter_svg: ^2.2.3
+  lottie: ^3.3.2
+  google_sign_in_all_platforms: ^2.0.2
+  fl_chart: ^0.66.0
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/logo/logo_v2.png"
+  min_sdk_android: 21 # android min sdk min:16, default 21
+  web:
+    generate: true
+    image_path: "assets/logo/logo_v2.png"
+    background_color: "#hex_code"
+    theme_color: "#hex_code"
+  windows:
+    generate: true
+    image_path: "assets/logo/logo_v2.png"
+    icon_size: 48
+
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/logo/
+    - assets/logo/logo_v2.png
+    - assets/logo/cyber_owl.svg
+    - assets/logo/toxi_logo.json
+    - assets/team/

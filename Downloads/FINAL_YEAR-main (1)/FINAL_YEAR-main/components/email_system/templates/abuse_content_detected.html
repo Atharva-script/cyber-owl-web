@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Abuse Detected - Cyber Owl{% endblock %}
+
+{% block content %}
+<div style="text-align: center;">
+    <!-- Alert Icon -->
+    <div style="margin-bottom: 20px;">
+        <img src="https://img.icons8.com/color/96/high-priority.png" alt="Alert" style="width: 64px; height: 64px;">
+    </div>
+
+    <h2 class="heading" style="color: #ef4444;">Abuse Detected</h2>
+
+    <p class="text">
+        Sensitive content has been detected during the monitoring session.
+        Please review the details below.
+    </p>
+
+    {% if alerts_data %}
+    <div style="text-align: left; margin-top: 30px;">
+        {% for alert in alerts_data %}
+        <div style="
+                background-color: #334155; 
+                border-left: 4px solid #ef4444; 
+                border-radius: 8px; 
+                padding: 20px; 
+                margin-bottom: 20px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            ">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <span style="
+                        background-color: rgba(239, 68, 68, 0.2); 
+                        color: #fca5a5; 
+                        padding: 4px 8px; 
+                        border-radius: 4px; 
+                        font-size: 11px; 
+                        font-weight: 700; 
+                        text-transform: uppercase;
+                    ">
+                    {{ alert.get('label', 'ABUSE') }}
+                </span>
+                <span style="font-size: 12px; color: #94a3b8;">
+                    {{ alert.get('timestamp', 'Just now') }}
+                </span>
+            </div>
+
+            <p style="
+                    margin: 0; 
+                    font-size: 16px; 
+                    color: #fff; 
+                    font-style: italic; 
+                    border-left: 2px solid #64748b; 
+                    padding-left: 10px;
+                ">
+                "{{ alert.get('sentence', 'No content') }}"
+            </p>
+
+            <div style="margin-top: 10px; font-size: 12px; color: #94a3b8; text-align: right;">
+                Confidence Score: <span style="color: #fca5a5;">{{ (alert.get('score', 0)|float * 100)|round|int
+                    }}%</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <!-- Fallback for pre-formatted HTML (legacy support) -->
+    <div style="text-align: left;">
+        {{ alert_details|safe }}
+    </div>
+    {% endif %}
+
+
+</div>
+{% endblock %}
