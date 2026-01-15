@@ -110,12 +110,7 @@ body::after {
   animation: gridMove 20s linear infinite;
 }
 
-[data-theme="dark"] body::after {
-  opacity: 1;
-  background-image: 
-    linear-gradient(rgba(122, 47, 232, 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(122, 47, 232, 0.1) 1px, transparent 1px);
-}
+
 
 @keyframes gridMove {
   0% {
@@ -278,4 +273,50 @@ button:disabled {
   opacity: 0.7;
   cursor: not-allowed;
   pointer-events: none;
+}
+
+/* Responsive Styles for New Home Sections */
+@media (max-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  
+  .perks-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  
+  .how-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  
+  .how-grid .step-line {
+    display: none !important;
+  }
+  
+  .testimonials-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 24px !important;
+  }
+  
+  .stats-grid > div > div:first-of-type {
+    font-size: 2rem !important;
+  }
+  
+  .perks-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .how-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .testimonials-grid {
+    grid-template-columns: 1fr !important;
+  }
 }

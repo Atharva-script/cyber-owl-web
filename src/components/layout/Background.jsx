@@ -1,7 +1,9 @@
 import React, { useEffect } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { useTheme } from '../../context/ThemeContext';
 
 const Background = () => {
+    const { theme } = useTheme();
     // Mouse coordinates (normalized 0-1)
     const mouseX = useMotionValue(0.5);
     const mouseY = useMotionValue(0.5);
@@ -48,10 +50,10 @@ const Background = () => {
                     linear-gradient(90deg, var(--border-color) 1px, transparent 1px)
                 `,
                 backgroundSize: '50px 50px',
-                opacity: 0.1, // Subtle grid visibility
+                opacity: theme === 'light' ? 0.1 : 0.02, // Almost invisible static grid in dark mode
             }} />
 
-            {/* 2. Moving Purple Flashlight/Glow */}
+            {/* 2. Moving Purple Flashlight/Glow - Hidden in Dark Mode */}
             <motion.div
                 style={{
                     position: 'absolute',
@@ -60,24 +62,22 @@ const Background = () => {
                         [gradientX, gradientY],
                         ([x, y]) => `radial-gradient(600px circle at ${x} ${y}, rgba(122, 47, 232, 0.15), transparent 40%)`
                     ),
-                    mixBlendMode: 'screen', // Helps it blend nicely over the grid
+                    mixBlendMode: 'screen',
+                    opacity: theme === 'light' ? 1 : 0, // Keep glow hidden as requested ("remove light concentration")
                 }}
             />
 
-            {/* 3. Optional: Highlight grid lines under the mouse (Advanced effect) 
-                This creates the effect that grid lines light up more near the mouse. 
-                We overlay a second grid with higher opacity, masked by the mouse gradient.
-            */}
+            {/* 3. Mouse Tracking Grid Highlight - Visible in both modes now */}
             <motion.div
                 style={{
                     position: 'absolute',
                     inset: 0,
                     backgroundImage: `
-                        linear-gradient(var(--primary) 1px, transparent 1px),
-                        linear-gradient(90deg, var(--primary) 1px, transparent 1px)
+                        linear-gradient(rgba(122, 47, 232, 1) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(122, 47, 232, 1) 1px, transparent 1px)
                     `,
                     backgroundSize: '50px 50px',
-                    opacity: 0.3, // Brighter grid lines
+                    opacity: 1, // Prominent grid lines
                     maskImage: useTransform(
                         [gradientX, gradientY],
                         ([x, y]) => `radial-gradient(300px circle at ${x} ${y}, black, transparent)`

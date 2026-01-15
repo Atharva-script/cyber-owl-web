@@ -1,74 +1,233 @@
-import React from 'react';
-import { Download, Terminal, Play, Settings, Database, CheckCircle } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+    Download, Terminal, CheckCircle, Copy, Check, Monitor, Apple, 
+    ChevronRight, Shield, Zap, Clock, HelpCircle, ExternalLink,
+    Cpu, HardDrive, Wifi, AlertCircle
+} from 'lucide-react';
+import './Installation.css';
 
 export default function InstallationPage() {
+    const [activeOS, setActiveOS] = useState('windows');
+    const [copiedIndex, setCopiedIndex] = useState(null);
+
+    const copyToClipboard = (text, index) => {
+        navigator.clipboard.writeText(text);
+        setCopiedIndex(index);
+        setTimeout(() => setCopiedIndex(null), 2000);
+    };
+
+    const osOptions = [
+        { id: 'windows', label: 'Windows', icon: Monitor },
+        { id: 'macos', label: 'macOS', icon: Apple },
+        { id: 'linux', label: 'Linux', icon: Terminal }
+    ];
+
+    const requirements = {
+        windows: [
+            { icon: Cpu, label: 'Processor', value: 'Intel Core i3 / AMD Ryzen 3 or higher' },
+            { icon: HardDrive, label: 'Storage', value: '500 MB available space' },
+            { icon: Monitor, label: 'OS Version', value: 'Windows 10 (64-bit) or later' },
+            { icon: Wifi, label: 'Network', value: 'Internet connection required' }
+        ],
+        macos: [
+            { icon: Cpu, label: 'Processor', value: 'Apple M1 / Intel Core i5 or higher' },
+            { icon: HardDrive, label: 'Storage', value: '450 MB available space' },
+            { icon: Monitor, label: 'OS Version', value: 'macOS 11 Big Sur or later' },
+            { icon: Wifi, label: 'Network', value: 'Internet connection required' }
+        ],
+        linux: [
+            { icon: Cpu, label: 'Processor', value: 'x64 processor, 2GHz or faster' },
+            { icon: HardDrive, label: 'Storage', value: '400 MB available space' },
+            { icon: Monitor, label: 'OS Version', value: 'Ubuntu 20.04+ / Fedora 34+' },
+            { icon: Wifi, label: 'Network', value: 'Internet connection required' }
+        ]
+    };
+
+    const installSteps = {
+        windows: [
+            { step: 1, title: 'Download Installer', desc: 'Download the latest .exe installer from the download section', cmd: null },
+            { step: 2, title: 'Run Installer', desc: 'Double-click CyberOwl-Setup.exe and follow the wizard', cmd: null },
+            { step: 3, title: 'Grant Permissions', desc: 'Allow admin access when prompted for system protection', cmd: null },
+            { step: 4, title: 'Launch & Configure', desc: 'Open Cyber Owl and complete the initial setup', cmd: null }
+        ],
+        macos: [
+            { step: 1, title: 'Download DMG', desc: 'Download the latest .dmg file from downloads', cmd: null },
+            { step: 2, title: 'Open DMG', desc: 'Double-click the downloaded file to mount it', cmd: null },
+            { step: 3, title: 'Install App', desc: 'Drag Cyber Owl to your Applications folder', cmd: 'sudo xattr -rd com.apple.quarantine /Applications/CyberOwl.app' },
+            { step: 4, title: 'System Permissions', desc: 'Grant Full Disk Access in System Preferences > Security', cmd: null }
+        ],
+        linux: [
+            { step: 1, title: 'Download Package', desc: 'Get the .deb or .rpm package for your distro', cmd: null },
+            { step: 2, title: 'Install Package', desc: 'Install using your package manager', cmd: 'sudo dpkg -i cyberowl_1.0.0_amd64.deb' },
+            { step: 3, title: 'Fix Dependencies', desc: 'Resolve any missing dependencies', cmd: 'sudo apt-get install -f' },
+            { step: 4, title: 'Start Service', desc: 'Enable and start the Cyber Owl service', cmd: 'sudo systemctl enable --now cyberowl' }
+        ]
+    };
+
+    const quickTips = [
+        { icon: Shield, title: 'Keep Updated', desc: 'Enable auto-updates for latest protection' },
+        { icon: Zap, title: 'Quick Scan', desc: 'Run a scan immediately after installation' },
+        { icon: Clock, title: 'Schedule Scans', desc: 'Set up automated daily or weekly scans' }
+    ];
+
+    const faqs = [
+        { q: 'How much disk space is required?', a: 'Cyber Owl requires approximately 500MB of free disk space.' },
+        { q: 'Does it slow down my computer?', a: 'No, Cyber Owl is optimized for minimal resource usage and runs silently in the background.' },
+        { q: 'Can I use it alongside other antivirus?', a: 'Yes, Cyber Owl is designed to complement existing security software.' },
+        { q: 'Is my data sent to the cloud?', a: 'All scans are performed locally. Only threat signatures are synced for updates.' }
+    ];
+
     return (
-        <div className="container" style={{ padding: '80px 24px', maxWidth: '900px' }}>
-            <h1 style={{ fontSize: '3rem', marginBottom: '24px' }}>Installation Guide</h1>
-            <p style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', marginBottom: '48px' }}>
-                Get Cyber Owl up and running on your local machine in minutes.
-            </p>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
-
-                {/* Step 1 */}
-                <section>
-                    <h2 style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '1.5rem', marginBottom: '16px' }}>
-                        <div style={{ background: 'var(--primary)', color: '#000', width: '32px', height: '32px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem', fontWeight: 'bold' }}>1</div>
-                        Prerequisites
-                    </h2>
-                    <div style={{ background: 'var(--surface-color)', padding: '24px', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
-                        <ul style={{ listStyle: 'none', padding: 0 }}>
-                            <li style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}><CheckCircle size={16} color="var(--primary)" /> Node.js (v16+)</li>
-                            <li style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}><CheckCircle size={16} color="var(--primary)" /> Python (v3.9+)</li>
-                            <li style={{ display: 'flex', alignItems: 'center', gap: '10px' }}><CheckCircle size={16} color="var(--primary)" /> PostgreSQL or SQLite</li>
-                        </ul>
+        <div className="installation-page">
+            <section className="install-hero">
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="install-hero-content"
+                >
+                    <div className="install-badge">
+                        <Terminal size={14} />
+                        <span>Installation Guide</span>
                     </div>
-                </section>
+                    <h1>Get Started in Minutes</h1>
+                    <p>Follow our simple installation process to protect your system with Cyber Owl</p>
+                </motion.div>
+            </section>
 
-                {/* Step 2 */}
-                <section>
-                    <h2 style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '1.5rem', marginBottom: '16px' }}>
-                        <div style={{ background: 'var(--primary)', color: '#000', width: '32px', height: '32px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem', fontWeight: 'bold' }}>2</div>
-                        Backend Setup
-                    </h2>
-                    <div style={{ background: '#1e1e1e', color: '#abb2bf', padding: '24px', borderRadius: '8px', fontFamily: 'monospace', overflowX: 'auto' }}>
-                        <div style={{ color: '#7f848e' }}># Clone the repository</div>
-                        git clone https://github.com/cyber-owl/project.git<br /><br />
+            <div className="container install-container">
+                <div className="os-selector">
+                    {osOptions.map(({ id, label, icon: Icon }) => (
+                        <button
+                            key={id}
+                            onClick={() => setActiveOS(id)}
+                            className={`os-btn ${activeOS === id ? 'active' : ''}`}
+                        >
+                            <Icon size={18} />
+                            <span>{label}</span>
+                        </button>
+                    ))}
+                </div>
 
-                        <div style={{ color: '#7f848e' }}># Navigate to backend</div>
-                        cd project/backend<br /><br />
+                <AnimatePresence mode="wait">
+                    <motion.div
+                        key={activeOS}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        transition={{ duration: 0.2 }}
+                    >
+                        <div className="install-grid">
+                            <div className="install-main">
+                                <div className="install-section">
+                                    <h2 className="section-title">
+                                        <span className="title-icon"><CheckCircle size={18} /></span>
+                                        System Requirements
+                                    </h2>
+                                    <div className="requirements-grid">
+                                        {requirements[activeOS].map((req, i) => (
+                                            <div key={i} className="requirement-item">
+                                                <div className="req-icon">
+                                                    <req.icon size={16} />
+                                                </div>
+                                                <div className="req-content">
+                                                    <span className="req-label">{req.label}</span>
+                                                    <span className="req-value">{req.value}</span>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
 
-                        <div style={{ color: '#7f848e' }}># Create virtual environment</div>
-                        python -m venv venv<br />
-                        source venv/bin/activate  <span style={{ color: '#7f848e' }}># Windows: venv\Scripts\activate</span><br /><br />
+                                <div className="install-section">
+                                    <h2 className="section-title">
+                                        <span className="title-icon"><Download size={18} /></span>
+                                        Installation Steps
+                                    </h2>
+                                    <div className="steps-list">
+                                        {installSteps[activeOS].map((step, i) => (
+                                            <div key={i} className="step-item">
+                                                <div className="step-number">{step.step}</div>
+                                                <div className="step-content">
+                                                    <h3>{step.title}</h3>
+                                                    <p>{step.desc}</p>
+                                                    {step.cmd && (
+                                                        <div className="code-block">
+                                                            <code>{step.cmd}</code>
+                                                            <button 
+                                                                className="copy-btn"
+                                                                onClick={() => copyToClipboard(step.cmd, i)}
+                                                            >
+                                                                {copiedIndex === i ? <Check size={14} /> : <Copy size={14} />}
+                                                            </button>
+                                                        </div>
+                                                    )}
+                                                </div>
+                                                {i < installSteps[activeOS].length - 1 && <div className="step-line" />}
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
 
-                        <div style={{ color: '#7f848e' }}># Install dependencies</div>
-                        pip install -r requirements.txt<br /><br />
+                            <div className="install-sidebar">
+                                <div className="sidebar-card download-card">
+                                    <h3>Quick Download</h3>
+                                    <p>Latest stable version</p>
+                                    <div className="version-info">
+                                        <span className="version">v1.0.0</span>
+                                        <span className="size">~145 MB</span>
+                                    </div>
+                                    <button className="download-btn">
+                                        <Download size={18} />
+                                        Download for {osOptions.find(o => o.id === activeOS)?.label}
+                                    </button>
+                                </div>
 
-                        <div style={{ color: '#7f848e' }}># Run server</div>
-                        python manage.py runserver
-                    </div>
-                </section>
+                                <div className="sidebar-card tips-card">
+                                    <h3>Quick Tips</h3>
+                                    <div className="tips-list">
+                                        {quickTips.map((tip, i) => (
+                                            <div key={i} className="tip-item">
+                                                <tip.icon size={16} />
+                                                <div>
+                                                    <strong>{tip.title}</strong>
+                                                    <span>{tip.desc}</span>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
 
-                {/* Step 3 */}
-                <section>
-                    <h2 style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '1.5rem', marginBottom: '16px' }}>
-                        <div style={{ background: 'var(--primary)', color: '#000', width: '32px', height: '32px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem', fontWeight: 'bold' }}>3</div>
-                        Frontend Setup
-                    </h2>
-                    <div style={{ background: '#1e1e1e', color: '#abb2bf', padding: '24px', borderRadius: '8px', fontFamily: 'monospace', overflowX: 'auto' }}>
-                        <div style={{ color: '#7f848e' }}># Navigate to frontend</div>
-                        cd ../frontend<br /><br />
+                                <div className="sidebar-card help-card">
+                                    <HelpCircle size={20} />
+                                    <div>
+                                        <h4>Need Help?</h4>
+                                        <p>Check our documentation or contact support</p>
+                                    </div>
+                                    <a href="/docs" className="help-link">
+                                        View Docs <ExternalLink size={14} />
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
 
-                        <div style={{ color: '#7f848e' }}># Install dependencies</div>
-                        npm install<br /><br />
-
-                        <div style={{ color: '#7f848e' }}># Start development server</div>
-                        npm run dev
-                    </div>
-                </section>
-
+                        <div className="faq-section">
+                            <h2 className="section-title">
+                                <span className="title-icon"><AlertCircle size={18} /></span>
+                                Frequently Asked Questions
+                            </h2>
+                            <div className="faq-grid">
+                                {faqs.map((faq, i) => (
+                                    <div key={i} className="faq-item">
+                                        <h4>{faq.q}</h4>
+                                        <p>{faq.a}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </motion.div>
+                </AnimatePresence>
             </div>
         </div>
     );

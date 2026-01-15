@@ -2,21 +2,17 @@ import React from 'react';
 import { motion as Motion } from 'framer-motion';
 import { Download, ArrowRight, FileText } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
+
 import { useLanguage } from '../../context/LanguageContext';
 import TiltImage from '../common/TiltImage';
 import './Hero.css';
 
 export default function Hero() {
     const navigate = useNavigate();
-    const { user } = useAuth();
     const { t } = useLanguage();
 
     const scrollToDownload = () => {
-        if (!user) {
-            navigate('/login', { state: { redirectTo: '/#download-section' } });
-            return;
-        }
+        // Auth check removed
         document.getElementById('download-section')?.scrollIntoView({ behavior: 'smooth' });
     };
 
@@ -30,7 +26,6 @@ export default function Hero() {
         }}>
             <div className="container" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '40px', alignItems: 'center' }}>
 
-                {/* Text Content */}
                 <div className="hero-content" style={{ textAlign: 'left', maxWidth: '100%' }}>
                     <Motion.div
                         initial={{ opacity: 0, y: 20 }}
@@ -58,21 +53,43 @@ export default function Hero() {
                         </p>
 
                         <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-                            <button onClick={scrollToDownload} className="btn btn-accent" style={{ height: '56px', padding: '0 32px', borderRadius: '28px', fontSize: '1.1rem' }}>
+                            <button
+                                onClick={scrollToDownload}
+                                style={{
+                                    height: '56px',
+                                    padding: '0 32px',
+                                    borderRadius: '28px',
+                                    fontSize: '1.1rem',
+                                    background: '#ffa804e6',
+                                    color: '#fff',
+                                    border: 'none',
+                                    fontWeight: '500',
+                                    cursor: 'pointer',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '8px',
+                                    transition: 'background 0.2s ease'
+                                }}
+                            >
                                 {t('hero.download')}
                             </button>
 
                             <button
                                 onClick={() => navigate('/release-notes')}
-                                className="btn"
                                 style={{
                                     height: '56px',
                                     padding: '0 24px',
                                     borderRadius: '28px',
                                     fontSize: '1.1rem',
-                                    color: 'var(--primary)',
+                                    color: 'rgba(122, 47, 232, 0.9)',
                                     background: 'transparent',
-                                    border: '1px solid var(--border-color)'
+                                    border: '1px solid rgba(122, 47, 232, 0.3)',
+                                    fontWeight: '500',
+                                    cursor: 'pointer',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '8px',
+                                    transition: 'border-color 0.2s ease'
                                 }}
                             >
                                 {t('hero.release')}
@@ -81,7 +98,6 @@ export default function Hero() {
                     </Motion.div>
                 </div>
 
-                {/* Hero Image */}
                 <Motion.div
                     className="hero-image"
                     initial={{ opacity: 0, x: 40 }}
