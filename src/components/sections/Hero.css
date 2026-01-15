@@ -67,3 +67,31 @@
         font-size: 2.5rem;
     }
 }
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+}
+
+@media (max-width: 960px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 60px;
+    }
+
+    .hero-content {
+        margin: 0 auto;
+        text-align: center !important;
+    }
+
+    .hero-content h1 {
+        font-size: 2.8rem !important;
+    }
+
+    .hero-content div {
+        justify-content: center;
+    }
+}

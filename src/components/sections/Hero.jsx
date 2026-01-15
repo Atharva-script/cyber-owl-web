@@ -24,9 +24,9 @@ export default function Hero() {
             position: 'relative',
             overflow: 'hidden'
         }}>
-            <div className="container" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '40px', alignItems: 'center' }}>
+            <div className="container hero-grid">
 
-                <div className="hero-content" style={{ textAlign: 'left', maxWidth: '100%' }}>
+                <div className="hero-content" style={{ maxWidth: '100%' }}>
                     <Motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
