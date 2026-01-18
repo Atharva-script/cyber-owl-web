@@ -124,7 +124,7 @@ export default function Docs() {
                     </p>
                     <div style={{ padding: '20px', backgroundColor: 'var(--surface-color)', border: '1px solid var(--border-color)', borderRadius: '8px', textAlign: 'center' }}>
                         <img
-                            src="/assets/System Architecture.svg"
+                            src="/assets/System_Architecture.svg"
                             alt="System Architecture Diagram"
                             style={{
                                 maxWidth: '100%',
