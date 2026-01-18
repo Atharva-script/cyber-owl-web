@@ -161,7 +161,7 @@ export default function Docs() {
                         borderRadius: '12px'
                     }}>
                         <img
-                            src="/assets/Workflow-New.png"
+                            src="/assets/Workflow.svg"
                             alt="Cyber Owl detection workflow diagram"
                             loading="lazy"
                             style={{
