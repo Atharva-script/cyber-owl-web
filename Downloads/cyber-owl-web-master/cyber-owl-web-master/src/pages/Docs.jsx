@@ -123,7 +123,16 @@ export default function Docs() {
                         {t('docs.arch.content')}
                     </p>
                     <div style={{ padding: '20px', backgroundColor: 'var(--surface-color)', border: '1px solid var(--border-color)', borderRadius: '8px', textAlign: 'center' }}>
-                        [System Architecture Diagram Placeholder]
+                        <img
+                            src="/assets/System Architecture.svg"
+                            alt="System Architecture Diagram"
+                            style={{
+                                maxWidth: '100%',
+                                height: 'auto',
+                                display: 'block',
+                                margin: '0 auto'
+                            }}
+                        />
                     </div>
                 </section>
 
@@ -152,7 +161,7 @@ export default function Docs() {
                         borderRadius: '12px'
                     }}>
                         <img
-                            src="/assets/WhatsApp%20Image%202026-01-08%20at%2010.08.42%20PM.jpeg"
+                            src="/assets/Workflow-New.png"
                             alt="Cyber Owl detection workflow diagram"
                             loading="lazy"
                             style={{
