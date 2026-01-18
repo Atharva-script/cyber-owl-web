@@ -1,0 +1,118 @@
+.footer {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(122, 47, 232, 0.08);
+    padding: 16px 0 12px;
+}
+
+[data-theme="dark"] .footer {
+    background: rgba(18, 18, 24, 0.9);
+}
+
+.footer-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+}
+
+.footer-brand {
+    max-width: 240px;
+}
+
+.footer-logo {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.footer-tagline {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    margin: 4px 0 8px;
+    line-height: 1.4;
+}
+
+.footer-social {
+    display: flex;
+    gap: 6px;
+}
+
+.social-link {
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(122, 47, 232, 0.06);
+    border: 1px solid rgba(122, 47, 232, 0.1);
+    border-radius: 5px;
+    color: var(--text-secondary);
+    transition: all 0.15s;
+}
+
+.social-link:hover {
+    background: rgba(122, 47, 232, 0.1);
+    color: rgba(122, 47, 232, 0.9);
+}
+
+.footer-links-grid {
+    display: flex;
+    gap: 32px;
+}
+
+.footer-col h4 {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-color);
+    margin-bottom: 6px;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.footer-link {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.15s;
+}
+
+.footer-link:hover {
+    color: rgba(122, 47, 232, 0.9);
+}
+
+.footer-bottom {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(122, 47, 232, 0.06);
+}
+
+.footer-copy {
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+@media (max-width: 600px) {
+    .footer-main {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .footer-links-grid {
+        gap: 24px;
+    }
+}
