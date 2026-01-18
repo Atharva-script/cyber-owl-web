@@ -124,7 +124,7 @@ export default function Docs() {
                     </p>
                     <div style={{ padding: '20px', backgroundColor: 'var(--surface-color)', border: '1px solid var(--border-color)', borderRadius: '8px', textAlign: 'center' }}>
                         <img
-                            src="/assets/System_Architecture.svg"
+                            src="/assets/System Architecture.png"
                             alt="System Architecture Diagram"
                             style={{
                                 maxWidth: '100%',
@@ -161,7 +161,7 @@ export default function Docs() {
                         borderRadius: '12px'
                     }}>
                         <img
-                            src="/assets/Workflow.svg"
+                            src="/assets/Workflow.png"
                             alt="Cyber Owl detection workflow diagram"
                             loading="lazy"
                             style={{
