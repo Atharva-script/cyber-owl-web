@@ -129,6 +129,8 @@ export default function Docs() {
 
                 <section id="workflow" className="docs-section">
                     <h2 className="docs-h2">{t('docs.work.title')}</h2>
+
+                    <h3 style={{ fontSize: '1.2rem', marginBottom: '16px', color: 'var(--text-color)' }}>Workflow 1: Audio Threat Detection</h3>
                     <ul style={{ listStyle: 'none', padding: 0 }}>
                         {[
                             t('docs.work.step1'),
@@ -165,6 +167,33 @@ export default function Docs() {
                         />
                         <div style={{ marginTop: '10px', fontSize: '0.9rem', color: 'var(--text-secondary)', textAlign: 'center' }}>
                             Detection pipeline overview (Audio → Speech → Fast/ML/BERT checks → Alert).
+                        </div>
+                    </div>
+
+                    <div style={{ margin: '32px 0', borderBottom: '1px solid var(--border-color)' }}></div>
+
+                    <h3 style={{ fontSize: '1.2rem', marginBottom: '16px', color: 'var(--text-color)' }}>Workflow 2: Nudity Detection</h3>
+                    <div style={{
+                        marginTop: '24px',
+                        padding: '20px',
+                        backgroundColor: 'var(--surface-color)',
+                        border: '1px solid var(--border-color)',
+                        borderRadius: '12px'
+                    }}>
+                        <img
+                            src="/assets/nudity_workflow.png"
+                            alt="Cyber Owl nudity detection workflow"
+                            loading="lazy"
+                            style={{
+                                width: '100%',
+                                height: 'auto',
+                                display: 'block',
+                                borderRadius: '8px',
+                                border: '1px solid var(--border-color)'
+                            }}
+                        />
+                        <div style={{ marginTop: '10px', fontSize: '0.9rem', color: 'var(--text-secondary)', textAlign: 'center' }}>
+                            Visual threat detection pipeline.
                         </div>
                     </div>
                 </section>

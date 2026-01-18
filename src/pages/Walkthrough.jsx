@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import './Walkthrough.css';
 
 const steps = [
@@ -127,7 +128,7 @@ export default function Walkthrough() {
 
             <div className="walkthrough-timeline">
                 <div className="timeline-line"></div>
-                
+
                 {steps.map((step, index) => (
                     <section
                         key={step.id}
@@ -137,14 +138,14 @@ export default function Walkthrough() {
                         <div className="timeline-dot">
                             <span>{String(step.id).padStart(2, '0')}</span>
                         </div>
-                        
+
                         <div className="section-content">
                             <div className="section-text">
                                 <h2>{step.title}</h2>
                                 <h3>{step.subtitle}</h3>
                                 <p>{step.description}</p>
                             </div>
-                            
+
                             <div className="section-image">
                                 <div className="image-frame">
                                     <img
@@ -162,7 +163,7 @@ export default function Walkthrough() {
             <div className="walkthrough-footer">
                 <h2>Ready to get started?</h2>
                 <p>Experience the full power of Cyber Owl protection</p>
-                <a href="/download" className="cta-button">Download Now</a>
+                <Link to="/#download-section" className="cta-button">Download Now</Link>
             </div>
         </div>
     );

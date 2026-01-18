@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-    Download, Terminal, CheckCircle, Copy, Check, Monitor, Apple, 
+import {
+    Download, Terminal, CheckCircle, Copy, Check, Monitor, Apple,
     ChevronRight, Shield, Zap, Clock, HelpCircle, ExternalLink,
     Cpu, HardDrive, Wifi, AlertCircle
 } from 'lucide-react';
 import './Installation.css';
 
 export default function InstallationPage() {
+    const navigate = useNavigate();
     const [activeOS, setActiveOS] = useState('windows');
     const [copiedIndex, setCopiedIndex] = useState(null);
 
@@ -154,7 +156,7 @@ export default function InstallationPage() {
                                                     {step.cmd && (
                                                         <div className="code-block">
                                                             <code>{step.cmd}</code>
-                                                            <button 
+                                                            <button
                                                                 className="copy-btn"
                                                                 onClick={() => copyToClipboard(step.cmd, i)}
                                                             >
@@ -178,7 +180,10 @@ export default function InstallationPage() {
                                         <span className="version">v1.0.0</span>
                                         <span className="size">~145 MB</span>
                                     </div>
-                                    <button className="download-btn">
+                                    <button
+                                        className="download-btn"
+                                        onClick={() => navigate('/#download-section')}
+                                    >
                                         <Download size={18} />
                                         Download for {osOptions.find(o => o.id === activeOS)?.label}
                                     </button>

@@ -47,6 +47,8 @@ app.get('/health', (req, res) => {
 
 
 // Routes
+const authRoutes = require('./routes/auth');
+app.use('/api/auth', authRoutes);
 
 
 // Database Connection

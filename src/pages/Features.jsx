@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { 
-    ShieldAlert, Activity, Mail, Languages, Lock, FileText, ArrowRight, 
+import {
+    ShieldAlert, Activity, Mail, Languages, Lock, FileText, ArrowRight,
     Sparkles, Zap, Eye, Bell, Database, Cloud, Cpu, CheckCircle2,
     Monitor, Smartphone, Globe, TrendingUp, Users, Award
 } from 'lucide-react';
@@ -33,8 +33,8 @@ export default function FeaturesPage() {
         { icon: Database, title: 'Secure Vault', desc: 'Encrypted storage for your sensitive documents and passwords.', category: 'privacy' }
     ];
 
-    const filteredFeatures = activeCategory === 'all' 
-        ? featuresList 
+    const filteredFeatures = activeCategory === 'all'
+        ? featuresList
         : featuresList.filter(f => f.category === activeCategory);
 
     const stats = [
@@ -223,7 +223,7 @@ export default function FeaturesPage() {
                             <p>Download Cyber Owl and protect your digital life today.</p>
                         </div>
                         <div className="cta-actions">
-                            <button onClick={() => navigate('/')} className="cta-btn primary">
+                            <button onClick={() => navigate('/#download-section')} className="cta-btn primary">
                                 Download Now <ArrowRight size={16} />
                             </button>
                             <button onClick={() => navigate('/installation')} className="cta-btn secondary">
@@ -240,7 +240,7 @@ export default function FeaturesPage() {
 function Clock({ size, className }) {
     return (
         <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
         </svg>
     );
 }
