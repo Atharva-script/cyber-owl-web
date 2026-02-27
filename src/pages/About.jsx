@@ -11,10 +11,30 @@ const values = [
 ];
 
 const team = [
-    { name: "Atharva Wagh", role: "Integration and DevOps", photo: "/assets/team/saqlain.png" },
-    { name: "Saqlain Naik", role: "AI/ML Engineer", photo: "/assets/team/M. SAQLAIN NAIK.jpg" },
-    { name: "Mohd Rafe", role: "Frontend Dev", photo: "/assets/team/atharva.png" },
-    { name: "Musayyab", role: "Backend Dev", photo: "/assets/team/musayyab.png" },
+    { 
+        name: "Atharva Wagh", 
+        role: "Integration and DevOps", 
+        photo: "/assets/team/saqlain.png",
+        linkedin: "https://www.linkedin.com/in/atharva-wagh-4053b0277"
+    },
+    { 
+        name: "Saqlain Naik", 
+        role: "AI/ML Engineer", 
+        photo: "/assets/team/M. SAQLAIN NAIK.jpg",
+        linkedin: "https://www.linkedin.com/in/muhammad-saqlain-naik-95547331b"
+    },
+    { 
+        name: "Mohd Rafe", 
+        role: "Frontend Dev", 
+        photo: "/assets/team/atharva.png",
+        linkedin: "https://www.linkedin.com/in/mohd-rafe-3a05b1322"
+    },
+    { 
+        name: "Musayyab", 
+        role: "Backend Dev", 
+        photo: "/assets/team/musayyab.png",
+        linkedin: "https://www.linkedin.com/in/musayyab-mulla-64b370350"
+    },
 ];
 
 const stats = [
@@ -123,7 +143,14 @@ export default function AboutPage() {
                 <div className="team-grid">
                     {team.map((member, i) => (
                         <div key={i} className="team-member">
-                            <img src={member.photo} alt={member.name} className="team-photo" />
+                            <a 
+                                href={member.linkedin} 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="team-photo-link"
+                            >
+                                <img src={member.photo} alt={member.name} className="team-photo" />
+                            </a>
                             <h3>{member.name}</h3>
                             <span className="team-role">{member.role}</span>
                         </div>

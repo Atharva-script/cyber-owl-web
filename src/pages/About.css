@@ -526,3 +526,23 @@
         padding: 20px 24px;
     }
 }
+/* Add these styles to your About.css file */
+
+.team-photo-link {
+    display: inline-block;
+    text-decoration: none;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.team-photo-link .team-photo {
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease, box-shadow 0.3s ease;
+    display: block;
+}
+
+.team-photo-link:hover .team-photo {
+    transform: scale(1.05);
+    opacity: 0.9;
+    box-shadow: 0 8px 24px rgba(138, 43, 226, 0.3);
+}

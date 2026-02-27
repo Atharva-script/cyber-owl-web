@@ -10,7 +10,7 @@ import './Hero.css';
 export default function Hero() {
     const navigate = useNavigate();
     const { t } = useLanguage();
-
+ 
     const scrollToDownload = () => {
         // Auth check removed
         document.getElementById('download-section')?.scrollIntoView({ behavior: 'smooth' });

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Github, Twitter, Mail } from 'lucide-react';
+import { Github, Twitter, Mail, MapPin, Phone, Send } from 'lucide-react';
 import './Footer.css';
 
 export default function Footer() {
@@ -37,13 +37,31 @@ export default function Footer() {
                             <h4>Company</h4>
                             <Link to="/about" className="footer-link">About</Link>
                             <Link to="/privacy" className="footer-link">Privacy</Link>
-                            <Link to="/contact" className="footer-link">Contact</Link>
+                        
+                        </div>
+                        <div className="footer-col">
+                            <h4>Contact</h4>
+                            <div className="contact-items">
+                                <a href="mailto:cyberowl19@gmail.com" className="footer-contact-link">
+                                    <Mail size={14} />
+                                    <span>cyberowl19@gmail.com</span>
+                                </a>
+                                <a href="mailto:business@cyberowl.com" className="footer-contact-link">
+                                    <Send size={14} />
+                                    <span>business@cyberowl.com</span>
+                                </a>
+                                <div className="footer-contact-link">
+                                    <MapPin size={14} />
+                                    <span>Panvel, Maharashtra, IN</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <div className="footer-bottom">
                     <span className="footer-copy">&copy; {currentYear} Cyber Owl. All rights reserved.</span>
+                    <span className="footer-project-tag">Final Year Engineering Project</span>
                 </div>
             </div>
         </footer>
